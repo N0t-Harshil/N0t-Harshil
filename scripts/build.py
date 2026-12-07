@@ -1,19 +1,16 @@
-"""Build the graphics of the profile README into assets/{dark,light}/.
-Swiss-style: big type, thin rules, one accent colour, transparent backgrounds so each graphic sits on the
-GitHub page itself. One signature detail: a speech waveform with a moving playhead.
-Fonts (Space Grotesk, IBM Plex Mono; SIL OFL, see fonts/) are embedded and subset per SVG, because
-GitHub images cannot load web fonts. Live numbers come from the GitHub API; run daily by
-.github/workflows/refresh.yml.        python scripts/build.py [--today YYYY-MM-DD] [--offline]"""
+"""Build the graphics of the profile README into assets/: hero card (ASCII portrait), release countdown,
+project cards, toolkit. Dark cards, one accent colour (signal orange); fonts Space Grotesk + IBM Plex Mono
+(SIL OFL, see fonts/) are embedded and subset per SVG, because GitHub images cannot load web fonts.
+Live numbers come from the GitHub API; run daily by .github/workflows/refresh.yml.
+    python scripts/build.py [--today YYYY-MM-DD] [--offline]"""
 import base64
 import datetime as dt
 import html
 import io
 import json
 import logging
-import math
 import os
 import pathlib
-import random
 import re
 import sys
 import textwrap
@@ -21,6 +18,7 @@ import urllib.request
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from PIL import Image, ImageOps
 
 logging.getLogger("fontTools.subset").setLevel(logging.ERROR)  # 'FFTM/meta NOT subset' noise
 
@@ -28,35 +26,39 @@ USER = "N0t-Harshil"
 NAME = ("Harshil", "Gorasiya")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS, FONTS = ROOT / "assets", ROOT / "fonts"
-W = 1200
-
-THEMES = {
-    "dark": {"fg": "#f2f1ec", "mid": "#c9c8c1", "mute": "#8b8f96", "rule": "#30363d", "accent": "#ff5b24"},
-    "light": {"fg": "#111214", "mid": "#3b3d42", "mute": "#6e737a", "rule": "#d0d7de", "accent": "#e5480e"},
-}
 SANS, MONO = "SpaceGrotesk.ttf", "IBMPlexMono-Medium.ttf"
+
+BG, BG2, LINE = "#0e0f11", "#16181c", "#2a2e35"
+FG, MID, MUTE = "#f2f1ec", "#c9c8c1", "#8b8f96"
+ACCENT, ACCENT_DEEP = "#ff5b24", "#7a2a12"
 
 # releases with a fixed date: (project, work started, release)
 RELEASES = [("BHOLE", dt.date(2026, 11, 22), dt.date(2026, 12, 23))]
 
 PROJECTS = [  # (repo, title, tag, description, three metrics)
     ("Bhole", "BHOLE", "Speech AI · Python · PyTorch",
-     "Tiny speech-to-text and text-to-speech models, designed and trained from scratch on a laptop CPU.",
-     [("12.3%", "word error rate"), ("105×", "real time on CPU"), ("7.4M", "parameters")]),
-    ("Ardan-CLI", "Ardan", "Coding agent · TypeScript",
-     "An autonomous coding agent for the terminal, built on Node's standard library alone.",
+     "Tiny speech-to-text and text-to-speech models, designed and trained from scratch on a laptop CPU. "
+     "No GPU, no cloud, no borrowed weights.",
+     [("12.3%", "word error rate"), ("105×", "real time, CPU"), ("7.4M", "parameters")]),
+    ("Ardan-CLI", "Ardan CLI", "Coding agent · TypeScript",
+     "An autonomous coding agent for the terminal. It reads your code, edits files, runs the tests and "
+     "keeps going until the task is done.",
      [("8.1 ms", "per agent step"), ("35", "built-in tools"), ("0", "dependencies")]),
     ("Local-Perplex", "Local Perplex", "Research assistant · Python",
-     "A private, local-first research assistant that searches the web and your files and cites its answers.",
+     "A private, local-first research assistant. Searches the web and your own documents, ranks the "
+     "evidence and writes cited answers.",
      [("17×", "better retrieval"), ("26", "LLM providers"), ("18 ms", "memory recall")]),
     ("Anvitha-RAG", "Anvitha", "Grounded RAG · Python",
-     "Answers only from a vault built from your documents; every sentence is checked and cites its page.",
+     "Turns your documents into a vault of linked notes and answers only from it. Every answer cites "
+     "the page, every sentence is checked.",
      [("page", "level citations"), ("every", "sentence verified"), ("local", "on Ollama")]),
     ("Ekdant-LLM", "Ekdant", "MSc thesis · PyTorch",
-     "Does a parallel debate-sandbox layer help a language model reason? A controlled study on medical QA.",
+     "Does a parallel debate-sandbox layer help a language model reason? Tested on medical QA on top of "
+     "SmolLM2-135M, against the plain backbone.",
      [("346", "tests"), ("66", "papers cited"), ("A/B", "controlled study")]),
     ("Raslila-LLM", "Raslila & Dhara", "New architectures · PyTorch",
-     "A brain-inspired grid of transformer blocks, and a non-transformer LLM with constant memory.",
+     "Raslila: a brain-inspired 3D grid of transformer blocks. Dhara: a non-transformer LLM with constant "
+     "memory in sequence length.",
      [("1B", "largest model"), ("O(1)", "memory"), ("4×A100", "training")]),
 ]
 TOOLS = ["Python", "PyTorch", "TypeScript", "Node.js", "FastAPI", "NumPy", "ONNX", "Hugging Face",
@@ -106,13 +108,17 @@ def esc(s):
     return html.escape(str(s))
 
 
-def svg(h, body, label, style=""):
-    text = html.unescape(re.sub(r"<[^>]+>", "", " ".join(re.findall(r"<text[^>]*>.*?</text>", body, flags=re.S))))
-    mono = html.unescape(re.sub(r"<[^>]+>", "", " ".join(re.findall(r'<text[^>]*class="m[^"]*"[^>]*>.*?</text>', body, flags=re.S))))
-    css = (face(SANS, "G", text, "300 700") + face(MONO, "M", mono or "0", "500")
-           + "text{font-family:G,Helvetica,Arial,sans-serif} .m{font-family:M,Consolas,monospace;letter-spacing:.12em}"
+def _text_of(body, pattern):
+    return html.unescape(re.sub(r"<[^>]+>", "", " ".join(re.findall(pattern, body, flags=re.S))))
+
+
+def svg(w, h, body, label, style=""):
+    sans = _text_of(body, r'<text(?![^>]*class="m)[^>]*>.*?</text>')
+    mono = _text_of(body, r'<text[^>]*class="m[^"]*"[^>]*>.*?</text>')
+    css = ((face(SANS, "G", sans, "300 700") if sans.strip() else "") + (face(MONO, "M", mono, "500") if mono.strip() else "")
+           + "text{font-family:G,Helvetica,Arial,sans-serif} .m{font-family:M,Consolas,monospace;letter-spacing:.14em}"
            + style)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" '
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
             f'aria-label="{esc(label)}">\n<style>{css}</style>\n{body}\n</svg>\n')
 
 
@@ -122,130 +128,147 @@ def t(x, y, s, size, fill, weight=400, cls="", anchor="start", extra=""):
             f'text-anchor="{anchor}"{c}{extra}>{s}</text>')
 
 
-def rule(y, c, x1=0, x2=W):
-    return f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{c["rule"]}"/>'
+def card(w, h, r=22):
+    return (f'<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BG}"/>'
+            f'<stop offset="1" stop-color="{BG2}"/></linearGradient></defs>'
+            f'<rect width="{w}" height="{h}" rx="{r}" fill="url(#bg)"/>'
+            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{r}" fill="none" stroke="{LINE}"/>')
 
 
-# ---------------------------------------------------------------- the waveform
-def voice_bars(cy, max_h=72, gap=7):
-    """Bars of a voice note: syllable bursts grouped into words, with pauses between them."""
-    rnd = random.Random(23)
-    words, x = [], 20
-    while x < W - 40:
-        n = rnd.randint(5, 16)
-        words.append((x, n, rnd.uniform(.45, 1)))
-        x += n * gap + rnd.randint(2, 5) * gap
-    bars = []
-    for x0, n, loud in words:
-        for k in range(n):
-            env = math.sin(math.pi * (k + .5) / n) ** .6 * loud
-            h = max(4, max_h * env * rnd.uniform(.35, 1))
-            bars.append((x0 + k * gap, h))
-    return [f'<rect x="{x}" y="{cy - h / 2:.1f}" width="3" height="{h:.1f}" rx="1.5"/>' for x, h in bars if x < W - 3]
+# ---------------------------------------------------------------- hero card
+def ascii_portrait(x0, y0, cols=86, rows=56, lh=6.95):
+    """ASCII of the avatar in greys: bright = dense and light."""
+    img = Image.open(ASSETS / "avatar.jpg").convert("L").crop((70, 52, 362, 344))  # face, without the watermark
+    img = ImageOps.autocontrast(img, cutoff=1).resize((cols, rows), Image.LANCZOS)
+    px = img.load()
+    ramp = " .:-=+*#%@"
+    shades = ["#3d4148", "#555a61", "#6f747b", MUTE, "#a9aaa6", MID, "#dedcd5", FG, FG, "#ffffff"]
+    lines = []
+    for y in range(rows):
+        runs = []
+        for x in range(cols):
+            i = px[x, y] * (len(ramp) - 1) // 255
+            ch, col = ramp[i], shades[i]
+            if runs and (runs[-1][1] == col or ch == " "):
+                runs[-1][0] += ch
+            else:
+                runs.append([ch, col])
+        lines.append(f'<text x="{x0}" y="{y0 + y * lh:.1f}" class="m art">'
+                     + "".join(f'<tspan fill="{c}">{esc(s)}</tspan>' for s, c in runs) + "</text>")
+    return "".join(lines)
 
 
-# ---------------------------------------------------------------- graphics
-def hero(c, gh, today):
-    H = 560
+def hero(gh, today):
+    W, H = 1200, 540
+    cx, cy, r = 930, 236, 182
     project, _, release = RELEASES[0]
     d = (release - today).days
     rel = f"{d} days" if d > 1 else ("tomorrow" if d == 1 else ("today" if d == 0 else "out now"))
-    stats = [("Repositories", gh["repos"]), ("Stars", sum(gh["stars"].values()) if gh["stars"] else "-"),
-             ("Followers", gh["followers"]) if gh["followers"] else ("On GitHub since", gh["since"]),
-             (f"{project} in", rel)]
-    bars = "".join(voice_bars(412))
-    statement = ["I build AI from scratch:", "new architectures,", "my own training pipelines,",
-                 "small models that run", "anywhere."]
-    body = [t(0, 30, f"{USER.upper()}", 13, c["mute"], cls="m"),
-            t(W, 30, "AI / ML ENGINEER — HEILBRONN, DE", 13, c["mute"], cls="m", anchor="end"),
-            rule(50, c),
-            t(-6, 190, NAME[0], 150, c["fg"], 700, extra=' letter-spacing="-6"'),
-            t(-6, 330, NAME[1] + f'<tspan fill="{c["accent"]}">.</tspan>', 150, c["fg"], 700, extra=' letter-spacing="-6"')]
-    body += [t(W, 128 + i * 34, s, 25, c["mid"] if i < 4 else c["fg"], 400 if i < 4 else 600, anchor="end")
-             for i, s in enumerate(statement)]
-    body += [f'<defs><clipPath id="played"><rect class="play" x="-{W}" y="350" width="{W}" height="120"/></clipPath></defs>',
-             f'<g fill="{c["rule"]}">{bars}</g>',
-             f'<g fill="{c["accent"]}" clip-path="url(#played)">{bars}</g>',
-             f'<line class="play" x1="0" y1="364" x2="0" y2="460" stroke="{c["fg"]}" stroke-width="1.5"/>',
-             rule(476, c)]
+    stats = [("REPOSITORIES", gh["repos"]), ("STARS", sum(gh["stars"].values()) if gh["stars"] else "-"),
+             ("FOLLOWERS", gh["followers"]) if gh["followers"] else ("ON GITHUB SINCE", gh["since"]),
+             (f"{project} RELEASE", rel)]
+
+    def extruded(s, x, y):
+        layers = "".join(t(x + i, y + i, s, 92, ACCENT_DEEP, 700, extra=f' opacity="{.5 + i * .07:.2f}" letter-spacing="-2"')
+                         for i in range(7, 0, -1))
+        return layers + t(x, y, s, 92, "url(#name)", 700, extra=' letter-spacing="-2"')
+
+    body = [card(W, H),
+            f'''<defs>
+  <linearGradient id="name" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="{MID}"/></linearGradient>
+  <radialGradient id="glow"><stop offset=".55" stop-color="{ACCENT}" stop-opacity=".16"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>
+  <clipPath id="disc"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>
+  <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACCENT}" stop-opacity="0"/><stop offset=".5" stop-color="{ACCENT}" stop-opacity=".22"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>
+</defs>''',
+            t(70, 70, f'@{USER.upper()}<tspan fill="{ACCENT}">  /  </tspan>BUILDING AI FROM SCRATCH', 13, MUTE, cls="m"),
+            t(70, 128, f'HELLO, WORLD. I\'M<tspan class="cur" fill="{ACCENT}"> _</tspan>', 13, MUTE, cls="m"),
+            extruded(NAME[0], 66, 214), extruded(NAME[1], 66, 306),
+            t(70, 360, "AI / ML engineer · new architectures, small fast models", 22, FG, 500),
+            t(70, 392, "MSC STUDENT · HEILBRONN, GERMANY", 13, MUTE, cls="m"),
+            f'<circle cx="{cx}" cy="{cy}" r="{r + 40}" fill="url(#glow)"/>',
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{BG}"/>',
+            f'<g clip-path="url(#disc)">{ascii_portrait(cx - 198, cy - 192)}'
+            f'<rect class="scan" x="{cx - r}" y="{cy - r}" width="{2 * r}" height="70" fill="url(#sweep)"/></g>',
+            f'<circle cx="{cx}" cy="{cy}" r="{r + 1}" fill="none" stroke="{LINE}" stroke-width="1.5"/>',
+            f'<circle class="spin" cx="{cx}" cy="{cy}" r="{r + 14}" fill="none" stroke="{ACCENT}" stroke-width="1.5" '
+            f'stroke-dasharray="2 10" opacity=".8" style="transform-origin:{cx}px {cy}px"/>',
+            f'<line x1="70" y1="432" x2="{W - 70}" y2="432" stroke="{LINE}"/>']
     for i, (k, v) in enumerate(stats):
-        x = i * 300
-        body += [t(x, 506, k.upper(), 12, c["mute"], cls="m"),
-                 t(x, 548, esc(v), 36, c["accent"] if i == 3 else c["fg"], 500)]
-    style = (f".play{{animation:pl 9s linear infinite}} @keyframes pl{{from{{transform:translateX(0)}}to{{transform:translateX({W}px)}}}}")
-    return svg(H, "\n".join(body), f"{NAME[0]} {NAME[1]}: AI / ML engineer. I build AI from scratch.", style)
+        x = 70 + i * 275
+        body += [t(x, 466, k, 12, MUTE, cls="m"), t(x, 506, esc(v), 34, ACCENT if i == 3 else FG, 600)]
+        if i:
+            body.append(f'<circle cx="{x - 28}" cy="462" r="2.5" fill="{ACCENT}"/>')
+    style = (".art{font-size:7.7px;white-space:pre;letter-spacing:0}"
+             ".cur{animation:b 1.1s steps(1) infinite} @keyframes b{50%{opacity:0}}"
+             f".scan{{animation:sc 5s linear infinite}} @keyframes sc{{from{{transform:translateY(-80px)}}to{{transform:translateY({2 * r + 10}px)}}}}"
+             ".spin{animation:sp 50s linear infinite} @keyframes sp{to{transform:rotate(360deg)}}")
+    return svg(W, H, "\n".join(body), f"{NAME[0]} {NAME[1]}: AI / ML engineer, building AI from scratch", style)
 
 
-def section(c, num, title, note):
-    H = 92
-    tw = width(title, 40, SANS) * 1.04
-    body = [t(0, 60, f"{num:02d}", 14, c["accent"], cls="m"),
-            t(48, 64, esc(title), 40, c["fg"], 700, extra=' letter-spacing="-1"'),
-            f'<line x1="{48 + tw + 24:.0f}" y1="50" x2="{W}" y2="50" stroke="{c["rule"]}"/>',
-            t(W, 82, esc(note.upper()), 12, c["mute"], cls="m", anchor="end")]
-    return svg(H, "\n".join(body), title)
-
-
-def countdown(c, today):
-    H = 250
+# ---------------------------------------------------------------- countdown
+def countdown(today):
+    W, H = 1200, 250
     project, start, release = RELEASES[0]
     d = (release - today).days
     total = (release - start).days
     done = max(0, min(total, (today - start).days))
     big = str(d) if d > 0 else ("Today" if d == 0 else "Out")
-    unit = "days to go" if d > 1 else ("day to go" if d == 1 else ("release day" if d == 0 else "now"))
-    body = [t(0, 36, "NEXT RELEASE", 12, c["mute"], cls="m"),
-            t(-3, 104, project, 72, c["fg"], 700, extra=' letter-spacing="-2"'),
-            t(0, 142, "Tiny speech-to-text and text-to-speech, trained from scratch on a laptop CPU.", 20, c["mid"]),
-            t(W, 112, big, 112, c["accent"], 700, anchor="end", extra=' letter-spacing="-4"'),
-            t(W, 142, unit.upper(), 12, c["mute"], cls="m", anchor="end")]
-    step = W / total
+    unit = "DAYS TO GO" if d > 1 else ("DAY TO GO" if d == 1 else ("RELEASE DAY" if d == 0 else "NOW"))
+    body = [card(W, H),
+            t(70, 62, f'COMING SOON<tspan fill="{ACCENT}">  /  </tspan>{release.strftime("%d %B %Y").upper()}', 13, MUTE, cls="m"),
+            t(68, 124, project, 60, FG, 700, extra=' letter-spacing="-1"'),
+            t(68 + width(project, 60) + 18, 124, "full release", 26, MID),
+            t(70, 158, "Tiny speech-to-text + text-to-speech, trained from scratch on a laptop CPU.", 18, MUTE),
+            t(W - 70, 132, big, 104, ACCENT, 700, anchor="end", extra=' letter-spacing="-3"'),
+            t(W - 72, 162, unit, 13, FG, cls="m", anchor="end")]
+    x0, x1 = 70, W - 70
+    step = (x1 - x0) / total
     for i in range(total + 1):
-        x = min(W - 1, i * step + .5)
-        h, col = (22, c["fg"]) if i < done else ((40, c["accent"]) if i == done else (12, c["rule"]))
+        x = x0 + i * step
+        h, col = (20, FG) if i < done else ((34, ACCENT) if i == done else (10, LINE))
         cls = ' class="now"' if i == done else ""
-        body.append(f'<rect{cls} x="{x - 1:.1f}" y="{210 - h}" width="2" height="{h}" fill="{col}"/>')
-    body += [t(0, 238, f"{start.strftime('%d %b').upper()} — WORK STARTED", 11, c["mute"], cls="m"),
-             t(W, 238, f"RELEASE — {release.strftime('%d %b %Y').upper()}", 11, c["accent"], cls="m", anchor="end")]
-    style = ".now{animation:p 1.2s ease-in-out infinite} @keyframes p{50%{opacity:.25}}"
-    return svg(H, "\n".join(body), f"{project}: {big} {unit}, release {release}", style)
+        body.append(f'<rect{cls} x="{x - 1.5:.1f}" y="{214 - h}" width="3" height="{h}" rx="1.5" fill="{col}"/>')
+    style = ".now{animation:p 1.2s ease-in-out infinite} @keyframes p{50%{opacity:.3}}"
+    return svg(W, H, "\n".join(body), f"{project} full release on {release}: {big} {unit.lower()}", style)
 
 
-def project_row(c, i, p, stars):
+# ---------------------------------------------------------------- project cards
+def project_card(p, stars):
     repo, name, tag, desc, metrics = p
-    H = 176
-    lines = textwrap.wrap(desc, 58)[:2]
-    star = f"  ·  {stars} STAR{'S' if stars != 1 else ''}" if stars else ""  # hide 0 and unknown
-    body = [t(0, 40, f"{i:02d}", 13, c["accent"], cls="m"),
-            t(46, 46, esc(name), 42, c["fg"], 700, extra=' letter-spacing="-1"'),
-            t(46 + width(name, 42) - len(name) + 14, 46, "↗", 26, c["mute"]),
-            t(48, 76, esc(tag.upper()) + esc(star), 11, c["mute"], cls="m")]
-    body += [t(48, 112 + k * 28, esc(s), 19, c["mid"]) for k, s in enumerate(lines)]
+    W, H = 600, 330
+    lines = textwrap.wrap(desc, 60)[:3]
+    body = [card(W, H, 18), f'<rect x="32" y="0" width="64" height="3" fill="{ACCENT}"/>',
+            t(32, 66, esc(name), 34, FG, 700, extra=' letter-spacing="-.5"'),
+            t(34, 96, esc(tag.upper()), 11, ACCENT, cls="m")]
+    if stars:
+        body.append(t(W - 32, 64, f"★ {stars}", 15, MID, cls="m", anchor="end"))
+    body += [t(32, 136 + k * 25, esc(s), 17, MID) for k, s in enumerate(lines)]
     for k, (v, lbl) in enumerate(metrics):
-        x = 700 + k * 172
-        body += [t(x, 98, esc(v), 34, c["accent"] if k == 0 else c["fg"], 500),
-                 t(x, 124, esc(lbl.upper()), 10, c["mute"], cls="m")]
-    body.append(rule(H - 1, c))
-    return svg(H, "\n".join(body), f"{name}: {desc}")
+        x = 32 + k * 184
+        body += [f'<rect x="{x}" y="226" width="168" height="76" rx="12" fill="{BG2}" stroke="{LINE}"/>',
+                 t(x + 16, 262, esc(v), 26, ACCENT if k == 0 else FG, 600),
+                 t(x + 16, 286, esc(lbl.upper()), 10, MUTE, cls="m")]
+    return svg(W, H, "\n".join(body), f"{name}: {desc}")
 
 
-def toolkit(c):
-    lines, cur, x = [[]], 0, 0
+def toolkit():
+    W, x, y, rows = 1200, 34, 0, [[]]
     for tool in TOOLS:
-        w = width(tool, 24) * 1.03 + (34 if lines[-1] else 0)
-        if x + w > W:
-            lines.append([])
-            x, w = 0, width(tool, 24) * 1.03
-        lines[-1].append((x + (34 if lines[-1] else 0), tool))
-        x += w
-    parts = []
-    for r, line in enumerate(lines):
-        y = 40 + r * 46
-        for k, (tx, tool) in enumerate(line):
-            if k:
-                parts.append(t(tx - 24, y, "/", 24, c["accent"]))
-            parts.append(t(tx, y, esc(tool), 24, c["fg"], 500))
-    return svg(20 + 46 * len(lines), "\n".join(parts), "Toolkit: " + ", ".join(TOOLS))
+        w = width(tool, 18) * 1.04 + 52
+        if x + w > W - 34:
+            x, y = 34, y + 1
+            rows.append([])
+        rows[-1].append((x, w, tool))
+        x += w + 12
+    H = 40 + 58 * len(rows)
+    body = [card(W, H, 18)]
+    for r, row in enumerate(rows):
+        yy = 28 + r * 58
+        for x, w, tool in row:
+            body += [f'<rect x="{x:.0f}" y="{yy}" width="{w:.0f}" height="42" rx="21" fill="{BG2}" stroke="{LINE}"/>',
+                     f'<circle cx="{x + 22:.0f}" cy="{yy + 21}" r="4" fill="{ACCENT}"/>',
+                     t(x + 36, yy + 27, esc(tool), 18, FG, 500)]
+    return svg(W, H, "\n".join(body), "Toolkit: " + ", ".join(TOOLS))
 
 
 def main():
@@ -253,20 +276,13 @@ def main():
     today = (dt.date.fromisoformat(args[args.index("--today") + 1]) if "--today" in args
              else dt.datetime.now(dt.timezone.utc).date())
     gh = github("--offline" in args)
-    n = 0
-    for theme, c in THEMES.items():
-        files = {"hero": hero(c, gh, today), "countdown": countdown(c, today), "tools": toolkit(c),
-                 "s-next": section(c, 1, "Next", "one tick per day"),
-                 "s-work": section(c, 2, "Selected work", "designed, built and measured by me"),
-                 "s-more": section(c, 3, "Earlier", "where it started"),
-                 "s-tools": section(c, 4, "Toolkit", "what I build with")}
-        for i, p in enumerate(PROJECTS, 1):
-            files[f"p-{p[0].lower()}"] = project_row(c, i, p, gh["stars"].get(p[0]))
-        (ASSETS / theme).mkdir(parents=True, exist_ok=True)
-        for name, text in files.items():
-            (ASSETS / theme / f"{name}.svg").write_text(text, encoding="utf-8")
-            n += 1
-    print(f"built {n} graphics for {today}")
+    files = {"card.svg": hero(gh, today), "countdown.svg": countdown(today), "toolkit.svg": toolkit()}
+    for p in PROJECTS:
+        files[f"cards/{p[0].lower()}.svg"] = project_card(p, gh["stars"].get(p[0]))
+    for name, text in files.items():
+        (ASSETS / name).parent.mkdir(parents=True, exist_ok=True)
+        (ASSETS / name).write_text(text, encoding="utf-8")
+    print(f"built {len(files)} graphics for {today}")
 
 
 if __name__ == "__main__":

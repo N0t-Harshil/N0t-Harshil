@@ -4,7 +4,7 @@ on:
     - cron: "10 0 * * *"   # every day, 00:10 UTC
   workflow_dispatch:
   push:
-    paths: ["scripts/**", "fonts/**"]
+    paths: ["scripts/**", "fonts/**", "assets/avatar.jpg"]
 permissions:
   contents: write
 jobs:

@@ -1,32 +1,49 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg"><img src="assets/light/hero.svg" alt="Harshil Gorasiya: AI / ML engineer. I build AI from scratch." width="100%"></picture>
+<div align="center">
 
-<p align="right"><a href="https://harshil-0011.github.io/My-Portfolio/">Portfolio ↗</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/harshil-gorasiya-054a58319">LinkedIn ↗</a> &nbsp;·&nbsp; <a href="https://github.com/N0t-Harshil/?tab=repositories">All repositories ↗</a></p>
-<br>
+<img src="assets/card.svg" alt="Harshil Gorasiya: AI / ML engineer, building AI from scratch" width="100%">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s-next.svg"><img src="assets/light/s-next.svg" alt="01 Next" width="100%"></picture>
-<a href="https://github.com/N0t-Harshil/Bhole"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/countdown.svg"><img src="assets/light/countdown.svg" alt="BHOLE release countdown" width="100%"></picture></a>
+**I build AI from scratch: new architectures, my own training pipelines, small models that run anywhere.**<br>
+MSc student in Heilbronn, Germany. Every number below is one I measured myself.
 
-<br>
+[Portfolio](https://harshil-0011.github.io/My-Portfolio/) · [LinkedIn](https://www.linkedin.com/in/harshil-gorasiya-054a58319) · [All repositories](https://github.com/N0t-Harshil?tab=repositories)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s-work.svg"><img src="assets/light/s-work.svg" alt="02 Selected work" width="100%"></picture>
-<a href="https://github.com/N0t-Harshil/Bhole"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-bhole.svg"><img src="assets/light/p-bhole.svg" alt="BHOLE" width="100%"></picture></a>
-<a href="https://github.com/N0t-Harshil/Ardan-CLI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-ardan-cli.svg"><img src="assets/light/p-ardan-cli.svg" alt="Ardan" width="100%"></picture></a>
-<a href="https://github.com/N0t-Harshil/Local-Perplex"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-local-perplex.svg"><img src="assets/light/p-local-perplex.svg" alt="Local Perplex" width="100%"></picture></a>
-<a href="https://github.com/N0t-Harshil/Anvitha-RAG"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-anvitha-rag.svg"><img src="assets/light/p-anvitha-rag.svg" alt="Anvitha" width="100%"></picture></a>
-<a href="https://github.com/N0t-Harshil/Ekdant-LLM"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-ekdant-llm.svg"><img src="assets/light/p-ekdant-llm.svg" alt="Ekdant" width="100%"></picture></a>
-<a href="https://github.com/N0t-Harshil/Raslila-LLM"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-raslila-llm.svg"><img src="assets/light/p-raslila-llm.svg" alt="Raslila and Dhara" width="100%"></picture></a>
+</div>
 
-<br>
+## Coming soon
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s-more.svg"><img src="assets/light/s-more.svg" alt="03 Earlier" width="100%"></picture>
+<a href="https://github.com/N0t-Harshil/Bhole"><img src="assets/countdown.svg" alt="BHOLE full release countdown" width="100%"></a>
 
-<a href="https://github.com/N0t-Harshil/AI-Powered-Video-Upscaling-Windows-Application">Video Upscaler</a> &nbsp;·&nbsp; <a href="https://github.com/N0t-Harshil/MNIST-MLOps--Incremental-Model-Training-and-Web-Monitoring-System">MNIST MLOps</a> &nbsp;·&nbsp; <a href="https://github.com/N0t-Harshil/Vehical-Detection-and-counting-app">Vehicle Counter</a> &nbsp;·&nbsp; <a href="https://github.com/N0t-Harshil/Age-and-Gender-Prediction">Age & Gender Prediction</a> &nbsp;·&nbsp; <a href="https://github.com/N0t-Harshil/Ai-Chatbot-using-prompt-engineering">Prompt-engineered Chatbot</a> &nbsp;·&nbsp; <a href="https://github.com/N0t-Harshil/Online-voting-system-using-self-made-blockchain-in-python">Blockchain Voting</a>
+## Featured projects
 
-<br>
+<table>
+<tr>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Bhole"><img src="assets/cards/bhole.svg" alt="BHOLE" width="100%"></a></td>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Ardan-CLI"><img src="assets/cards/ardan-cli.svg" alt="Ardan CLI" width="100%"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Local-Perplex"><img src="assets/cards/local-perplex.svg" alt="Local Perplex" width="100%"></a></td>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Anvitha-RAG"><img src="assets/cards/anvitha-rag.svg" alt="Anvitha" width="100%"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Ekdant-LLM"><img src="assets/cards/ekdant-llm.svg" alt="Ekdant" width="100%"></a></td>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Raslila-LLM"><img src="assets/cards/raslila-llm.svg" alt="Raslila and Dhara" width="100%"></a></td>
+</tr>
+</table>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s-tools.svg"><img src="assets/light/s-tools.svg" alt="04 Toolkit" width="100%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/tools.svg"><img src="assets/light/tools.svg" alt="Python, PyTorch, TypeScript, Node.js, FastAPI, NumPy, ONNX, Hugging Face, Ollama, CUDA, Jupyter, Git" width="100%"></picture>
+<details>
+<summary><b>Earlier projects</b></summary>
 
-<br>
+- [AI-Powered Video Upscaling](https://github.com/N0t-Harshil/AI-Powered-Video-Upscaling-Windows-Application): Windows app
+- [MNIST MLOps](https://github.com/N0t-Harshil/MNIST-MLOps--Incremental-Model-Training-and-Web-Monitoring-System): incremental training with web monitoring
+- [Vehicle Detection and Counting](https://github.com/N0t-Harshil/Vehical-Detection-and-counting-app)
+- [Age and Gender Prediction](https://github.com/N0t-Harshil/Age-and-Gender-Prediction)
+- [AI Chatbot with Prompt Engineering](https://github.com/N0t-Harshil/Ai-Chatbot-using-prompt-engineering)
+- [Online Voting on a Self-Made Blockchain](https://github.com/N0t-Harshil/Online-voting-system-using-self-made-blockchain-in-python)
 
-<sub>Every graphic is generated by <a href="scripts/build.py">scripts/build.py</a> and refreshes itself daily.</sub>
+</details>
+
+## Tools I use
+
+<img src="assets/toolkit.svg" alt="Python, PyTorch, TypeScript, Node.js, FastAPI, NumPy, ONNX, Hugging Face, Ollama, CUDA, Jupyter, Git" width="100%">
+
+<div align="center"><sub>The card, the stars and the countdown update themselves every day.</sub></div>
