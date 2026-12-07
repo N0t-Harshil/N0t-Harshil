@@ -9,6 +9,7 @@ import datetime as dt
 import html
 import io
 import json
+import logging
 import math
 import os
 import pathlib
@@ -108,6 +109,7 @@ def text_width(key, text, size):
 
 
 _fonts = {}
+logging.getLogger("fontTools.subset").setLevel(logging.ERROR)  # 'FFTM/meta NOT subset' noise
 
 
 def font_face(key, text):
