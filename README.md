@@ -9,11 +9,13 @@ MSc student in Heilbronn, Germany. Every number below is one I measured myself.
 
 </div>
 
-## Coming soon
+<img src="assets/t-soon.svg" alt="Coming soon" width="100%">
 
 <a href="https://github.com/N0t-Harshil/Bhole"><img src="assets/countdown.svg" alt="BHOLE full release countdown" width="100%"></a>
 
-## Featured projects
+<br>
+
+<img src="assets/t-work.svg" alt="Featured work" width="100%">
 
 <table>
 <tr>
@@ -42,7 +44,9 @@ MSc student in Heilbronn, Germany. Every number below is one I measured myself.
 
 </details>
 
-## Tools I use
+<br>
+
+<img src="assets/t-tools.svg" alt="Tools I use" width="100%">
 
 <img src="assets/toolkit.svg" alt="Python, PyTorch, TypeScript, Node.js, FastAPI, NumPy, ONNX, Hugging Face, Ollama, CUDA, Jupyter, Git" width="100%">
 
