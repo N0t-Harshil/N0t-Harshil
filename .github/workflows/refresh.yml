@@ -4,7 +4,7 @@ on:
     - cron: "10 0 * * *"   # every day, 00:10 UTC
   workflow_dispatch:
   push:
-    paths: ["scripts/**", "assets/avatar.jpg"]
+    paths: ["scripts/**", "assets/avatar.jpg", "fonts/**"]
 permissions:
   contents: write
 jobs:
@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
-      - run: python scripts/build.py
+      - run: pip install pillow fonttools brotli
+      - run: python scripts/build.py 2>&1 | grep -v "NOT subset"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |

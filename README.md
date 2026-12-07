@@ -2,127 +2,58 @@
 
 <img src="assets/card.svg" alt="Harshil Gorasiya: AI / ML engineer, building AI from scratch" width="100%">
 
-**I build AI from scratch: new architectures, my own training pipelines, small models that run anywhere.**
-MSc student in Heilbronn, Germany. I care about numbers I measured myself.
-
-[Portfolio](https://harshil-0011.github.io/My-Portfolio/) · [BHOLE](https://github.com/N0t-Harshil/Bhole) · [Ardan CLI](https://github.com/N0t-Harshil/Ardan-CLI) · [Local Perplex](https://github.com/N0t-Harshil/Local-Perplex)
+<a href="https://harshil-0011.github.io/My-Portfolio/"><img src="assets/links/portfolio.svg" alt="Portfolio" height="44"></a>&nbsp;
+<a href="https://www.linkedin.com/in/harshil-gorasiya-054a58319"><img src="assets/links/linkedin.svg" alt="LinkedIn" height="44"></a>&nbsp;
+<a href="https://github.com/N0t-Harshil?tab=repositories"><img src="assets/links/repos.svg" alt="All repositories" height="44"></a>
 
 </div>
 
-## Coming soon
+<br>
 
-<!-- bhole:start -->
-![BHOLE release](https://img.shields.io/badge/BHOLE%20release-16%20days-C8FF2E?style=for-the-badge&labelColor=0B0B0B)
+<img src="assets/t-soon.svg" alt="Coming soon" width="100%">
 
-**BHOLE** full release in **16 days**, on 23 December 2026.
-<!-- bhole:end -->
+<a href="https://github.com/N0t-Harshil/Bhole"><img src="assets/countdown.svg" alt="BHOLE full release countdown" width="100%"></a>
 
-## Featured projects
+<br><br>
+
+<img src="assets/t-work.svg" alt="Featured work" width="100%">
 
 <table>
 <tr>
-<td width="50%" valign="top">
-
-### [BHOLE](https://github.com/N0t-Harshil/Bhole)
-![stars](https://img.shields.io/github/stars/N0t-Harshil/Bhole?style=flat-square&color=C8FF2E&labelColor=0B0B0B) ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/-PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-
-*It listens to everyone, so everyone can be heard.*
-Tiny speech-to-text and text-to-speech models, designed and trained from scratch on a **laptop CPU**: no GPU, no cloud, no borrowed weights.
-
-- **7.4M** params STT: **12.3% WER** on LibriSpeech test-clean
-- **105× real time** on CPU with int8 ONNX, about 170 MB RAM
-- Multi-voice TTS (247 speakers), trained on data aligned by its own STT
-
-</td>
-<td width="50%" valign="top">
-
-### [Ardan CLI](https://github.com/N0t-Harshil/Ardan-CLI)
-![stars](https://img.shields.io/github/stars/N0t-Harshil/Ardan-CLI?style=flat-square&color=C8FF2E&labelColor=0B0B0B) ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Node](https://img.shields.io/badge/-Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
-
-An autonomous coding agent for your terminal. It reads your code, edits files, runs tests and iterates until the task is done.
-
-- **0** runtime dependencies: HTTP streaming, MCP, LSP and the terminal UI all built on Node's standard library
-- **8.1 ms** overhead per agent step, **144 ms** cold start
-- **35** built-in tools, **8** LLM providers, or fully offline with Ollama
-
-</td>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Bhole"><img src="assets/cards/bhole.svg" alt="BHOLE" width="100%"></a></td>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Ardan-CLI"><img src="assets/cards/ardan-cli.svg" alt="Ardan CLI" width="100%"></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-
-### [Local Perplex](https://github.com/N0t-Harshil/Local-Perplex)
-![stars](https://img.shields.io/github/stars/N0t-Harshil/Local-Perplex?style=flat-square&color=C8FF2E&labelColor=0B0B0B) ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-
-A private, local-first AI research assistant. It searches the web and your own documents and writes cited answers.
-
-- **17× better retrieval**: 0.654 nDCG@10 on BEIR SciFact, within 2% of Anserini BM25
-- **26** LLM providers, **7** search backends, no telemetry
-- Knowledge-graph memory: **18 ms** recall over 4,238 nodes
-
-</td>
-<td width="50%" valign="top">
-
-### [Anvitha RAG](https://github.com/N0t-Harshil/Anvitha-RAG)
-![stars](https://img.shields.io/github/stars/N0t-Harshil/Anvitha-RAG?style=flat-square&color=C8FF2E&labelColor=0B0B0B) ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Ollama](https://img.shields.io/badge/-Ollama-000000?style=flat-square&logo=ollama&logoColor=white)
-
-Turns your documents into a vault of linked Markdown notes and answers questions from that vault only.
-
-- Every answer cites the **page** of the original file
-- Every sentence is **checked against the vault** before you see it
-- Runs locally with Ollama, or with 10+ hosted providers
-
-</td>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Local-Perplex"><img src="assets/cards/local-perplex.svg" alt="Local Perplex" width="100%"></a></td>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Anvitha-RAG"><img src="assets/cards/anvitha-rag.svg" alt="Anvitha" width="100%"></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-
-### [Ekdant](https://github.com/N0t-Harshil/Ekdant-LLM): MSc thesis
-![stars](https://img.shields.io/github/stars/N0t-Harshil/Ekdant-LLM?style=flat-square&color=C8FF2E&labelColor=0B0B0B) ![PyTorch](https://img.shields.io/badge/-PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-
-Does a parallel *debate sandbox* layer help a language model reason? It is tested on medical QA on top of SmolLM2-135M, against the plain backbone.
-
-- Thesis at Hochschule Heilbronn
-- **346** tests, pure PyTorch, A/B configs
-- 66 cited papers annotated in the vault
-
-</td>
-<td width="50%" valign="top">
-
-### [Raslila](https://github.com/N0t-Harshil/Raslila-LLM) and [Dhara](https://github.com/N0t-Harshil/Dhara-Model)
-![stars](https://img.shields.io/github/stars/N0t-Harshil/Dhara-Model?style=flat-square&color=C8FF2E&labelColor=0B0B0B) ![PyTorch](https://img.shields.io/badge/-PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![CUDA](https://img.shields.io/badge/-CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white)
-
-Experiments in new LLM architectures.
-
-- **Raslila:** a brain-inspired 3D grid of transformer blocks, in a matched scaling study against a standard transformer (50M → 1B)
-- **Dhara:** a non-transformer, workspace-centric LLM with O(1) memory in sequence length, trained on 4× A100 (292 tests)
-
-</td>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Ekdant-LLM"><img src="assets/cards/ekdant-llm.svg" alt="Ekdant" width="100%"></a></td>
+<td width="50%"><a href="https://github.com/N0t-Harshil/Raslila-LLM"><img src="assets/cards/raslila-llm.svg" alt="Raslila and Dhara" width="100%"></a></td>
 </tr>
 </table>
 
-<details>
-<summary><b>Earlier projects</b></summary>
+<br>
 
-- [AI-Powered Video Upscaling](https://github.com/N0t-Harshil/AI-Powered-Video-Upscaling-Windows-Application): Windows app
-- [MNIST MLOps](https://github.com/N0t-Harshil/MNIST-MLOps--Incremental-Model-Training-and-Web-Monitoring-System): incremental training with web monitoring
-- [Vehicle Detection and Counting](https://github.com/N0t-Harshil/Vehical-Detection-and-counting-app)
-- [Age and Gender Prediction](https://github.com/N0t-Harshil/Age-and-Gender-Prediction)
-- [AI Chatbot with Prompt Engineering](https://github.com/N0t-Harshil/Ai-Chatbot-using-prompt-engineering)
-- [Online Voting on a Self-Made Blockchain](https://github.com/N0t-Harshil/Online-voting-system-using-self-made-blockchain-in-python)
+<img src="assets/t-more.svg" alt="Earlier work" width="100%">
 
-</details>
+<table>
+<tr>
+<td width="33%"><a href="https://github.com/N0t-Harshil/AI-Powered-Video-Upscaling-Windows-Application"><img src="assets/earlier/video-upscaler.svg" alt="Video Upscaler" width="100%"></a></td>
+<td width="33%"><a href="https://github.com/N0t-Harshil/MNIST-MLOps--Incremental-Model-Training-and-Web-Monitoring-System"><img src="assets/earlier/mnist-mlops.svg" alt="MNIST MLOps" width="100%"></a></td>
+<td width="33%"><a href="https://github.com/N0t-Harshil/Vehical-Detection-and-counting-app"><img src="assets/earlier/vehicle-counter.svg" alt="Vehicle Counter" width="100%"></a></td>
+</tr>
+<tr>
+<td width="33%"><a href="https://github.com/N0t-Harshil/Age-and-Gender-Prediction"><img src="assets/earlier/age-gender.svg" alt="Age and Gender" width="100%"></a></td>
+<td width="33%"><a href="https://github.com/N0t-Harshil/Ai-Chatbot-using-prompt-engineering"><img src="assets/earlier/ai-chatbot.svg" alt="AI Chatbot" width="100%"></a></td>
+<td width="33%"><a href="https://github.com/N0t-Harshil/Online-voting-system-using-self-made-blockchain-in-python"><img src="assets/earlier/chain-vote.svg" alt="Chain Vote" width="100%"></a></td>
+</tr>
+</table>
 
-## Tools I use
+<br>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![ONNX](https://img.shields.io/badge/ONNX-005CED?style=for-the-badge&logo=onnx&logoColor=white)
-![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
-![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)
-![CUDA](https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+<img src="assets/t-tools.svg" alt="Toolkit" width="100%">
 
-<div align="center"><sub>The card and the countdown refresh every day through GitHub Actions.</sub></div>
+<img src="assets/toolkit.svg" alt="Python, PyTorch, TypeScript, Node.js, FastAPI, NumPy, ONNX, Hugging Face, Ollama, CUDA, Jupyter, Git" width="100%">
+
+<div align="center"><sub>Every graphic here is generated by <a href="scripts/build.py">scripts/build.py</a> in the colours of my profile picture, and refreshes itself daily.</sub></div>
