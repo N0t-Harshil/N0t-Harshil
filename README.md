@@ -4,14 +4,8 @@
 
 <br><br>
 
-<mark>$\Huge\texttt{AI\ /\ ML\ ENGINEER}\quad{\color{red}{\texttt{·}}}\quad\texttt{Heilbronn,\ Germany}$</mark>
-
-<br><br>
-
-<mark>$\Large\textsf{I\ build\ AI\ systems\ from\ scratch,\ so\ you\ don't\ have\ to.}$</mark>
-
-<br><br>
-
+<mark>$\Huge\texttt{AI\ /\ ML\ ENGINEER}\quad{\color{red}{\texttt{·}}}\quad\texttt{Heilbronn,\ Germany}$</mark><br>
+<mark>$\Large\textsf{I\ build\ AI\ systems\ from\ scratch,\ so\ you\ don't\ have\ to.}$</mark><br>
 <mark>$\large\texttt{Inventing\ better\ AI\ experiences}\quad{\color{red}{\texttt{—}}}\quad\texttt{solving\ the\ problems\ that\ hold\ them\ back.}$</mark>
 
 <br><br>
