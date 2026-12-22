@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F6F4EE" />
+  <meta name="description" content="Harshil Gorasiya — LLM & RAG engineer, Heilbronn. Measured evidence: 0.654 nDCG@10 on BEIR SciFact, 8.1 ms agent-step overhead, 28–32 FPS YOLOv8n on CPU, 250 passing tests." />
+  <title>Harshil Gorasiya — LLM & RAG Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:500,600,700,800&family=Barlow+Semi+Condensed:600,700&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="notranslate">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="chrome" aria-hidden="true">
+    <div class="chrome-border"></div>
+    <div class="crop crop-tl"></div>
+    <div class="crop crop-tr"></div>
+    <div class="crop crop-bl"></div>
+    <div class="crop crop-br"></div>
+  </div>
+
+  <a href="#register" class="sr-only focus:not-sr-only focus:fixed focus:top-[13px] focus:left-[13px] focus:z-50 focus:px-4 focus:py-2 focus:bg-ink focus:text-paper focus:font-mono focus:text-[11px]">Skip to navigation</a>
+
+  <div class="relative min-h-screen overflow-x-clip z-10">
+    <!-- Navigation / header chrome -->
+    <nav class="sheet-head sticky top-0 z-40">
+      <div class="container mx-6 md:mx-12 px-5 md:px-7 py-4 md:py-3 flex justify-between items-start">
+        <div class="flex-1 min-w-0">
+          <h1 class="font-display font-bold text-[24px] leading-[1.05] text-ink mb-1 tracking-tight" id="name">Harshil Gorasiya</h1>
+          <p class="font-cond font-bold text-[12.5px] leading-tight text-ink mb-0.5 uppercase" id="tagline">LLM systems: retrieval, AI agents, and small-model research</p>
+          <p class="font-mono text-[10px] leading-none text-stamp mb-2.5 uppercase tracking-[0.18em]" id="stack">Python · PyTorch · LLM · RAG · Computer Vision</p>
+          <div class="font-mono text-[9px] leading-[1.7] text-ink-soft" id="contact">
+            <p id="contact-line-1">Heilbronn, Germany · +49 155 6351 7346 · harshil.gorasiya.0011@gmail.com</p>
+            <p id="contact-line-2">LinkedIn: linkedin.com/in/harshil-gorasiya-054a58319 · GitHub: github.com/N0t-Harshil · Portfolio: harshil-0011.github.io/My-Portfolio</p>
+          </div>
+        </div>
+        <div class="ml-5 mt-1 flex-none">
+          <div class="stamp cv-stamp-circle">
+            <span id="stamp-text">GEPRÜFT</span>
+            <br />
+            <span class="text-[9px] leading-none" id="stamp-date">05.11.2026</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Seeking bar -->
+    <div class="bg-[rgba(238,242,247,0.6)] border border-[rgba(22,19,14,0.28)] px-3 py-2 font-mono text-[9px] leading-[1.7] text-ink-soft mx-6 md:mx-12 mt-2">
+      <span class="font-bold text-ink" id="seeking-label">Seeking:</span>
+      <span id="seeking-text">Working student position (20 hrs/week during semester) · Full-time during semester breaks · Entry-level LLM/RAG role from 2027</span>
+      <br />
+      <span class="font-bold text-ink" id="available-label">Available:</span>
+      <span id="available-text">immediately · </span>
+      <span class="font-bold text-ink" id="residence-label">Residence status:</span>
+      <span id="residence-text">valid residence permit with work permit</span>
+    </div>
+
+    <!-- KPI metric grid -->
+    <div class="grid grid-cols-5 border-t-[2px] border-b-[2px] border-ink mx-6 md:mx-12 mt-2">
+      <div class="flex flex-col items-center py-2">
+        <span class="cv-em font-mono text-[17px] font-bold text-ink leading-none tabular-nums" id="kpi-1">+8 pts</span>
+        <span class="font-mono text-[7px] text-ink-soft uppercase tracking-[0.12em] mt-1 text-center leading-tight px-1" id="kpi-1-label">accuracy: 71% to 79%</span>
+      </div>
+      <div class="flex flex-col items-center py-2 border-l-[1px] border-[rgba(22,19,14,0.28)]">
+        <span class="cv-em font-mono text-[17px] font-bold text-ink leading-none tabular-nums" id="kpi-2">–20%</span>
+        <span class="font-mono text-[7px] text-ink-soft uppercase tracking-[0.12em] mt-1 text-center leading-tight px-1" id="kpi-2-label">training time (V100 GPUs)</span>
+      </div>
+      <div class="flex flex-col items-center py-2 border-l-[1px] border-[rgba(22,19,14,0.28)]">
+        <span class="cv-em font-mono text-[17px] font-bold text-ink leading-none tabular-nums" id="kpi-3">2.4×</span>
+        <span class="font-mono text-[7px] text-ink-soft uppercase tracking-[0.12em] mt-1 text-center leading-tight px-1" id="kpi-3-label">throughput vs. YOLOv5s</span>
+      </div>
+      <div class="flex flex-col items-center py-2 border-l-[1px] border-[rgba(22,19,14,0.28)]">
+        <span class="cv-em font-mono text-[17px] font-bold text-ink leading-none tabular-nums" id="kpi-4">28–32 FPS</span>
+        <span class="font-mono text-[7px] text-ink-soft uppercase tracking-[0.12em] mt-1 text-center leading-tight px-1" id="kpi-4-label">real-time object detection on CPU</span>
+      </div>
+      <div class="flex flex-col items-center py-2 border-l-[1px] border-[rgba(22,19,14,0.28)]">
+        <span class="cv-em font-mono text-[17px] font-bold text-ink leading-none tabular-nums" id="kpi-5">8 providers</span>
+        <span class="font-mono text-[7px] text-ink-soft uppercase tracking-[0.12em] mt-1 text-center leading-tight px-1" id="kpi-5-label">LLMs with failover (Ardan-CLI)</span>
+      </div>
+    </div>
+
+    <main class="relative z-10 mx-6 md:mx-12">
+      <!-- Profile -->
+      <section class="mt-3">
+        <div class="block-head">
+          <h2 class="font-cond font-bold text-[clamp(1.5rem,2.6vw,2.05rem)] text-paper uppercase tracking-[0.02em]" id="section-profile">Profile</h2>
+          <span class="block-sq" aria-hidden="true"></span>
+        </div>
+        <p class="mt-1.5 text-[9.5px] leading-[1.6] text-ink-soft max-w-[78ch]" id="profile-text">
+          Master's student at Hochschule Heilbronn. I build LLM applications: local RAG systems with source citations, AI agents with tool use, and computer vision models that run on CPU. I also bring two ML internships, 10 months of AI-enabled web development, and a research project on reasoning modules for language models.
+        </p>
+      </section>
+
+      <!-- Education -->
+      <section class="mt-3">
+        <div class="block-head">
+          <h2 class="font-cond font-bold text-[clamp(1.5rem,2.6vw,2.05rem)] text-paper uppercase tracking-[0.02em]" id="section-education">Education</h2>
+          <span class="block-sq" aria-hidden="true"></span>
+        </div>
+        <div class="mt-1.5 space-y-2">
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[9px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="edu-1-date">Since 03/2025</div>
+            <div class="border-l-[2px] border-ink pl-2.5 min-w-0">
+              <div class="font-cond font-bold text-[10.5px] text-ink leading-tight" id="edu-1-title">M.Sc. Software Engineering and Management</div>
+              <div class="font-mono text-[8.5px] text-ink-soft leading-tight" id="edu-1-org">Hochschule Heilbronn</div>
+              <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6] mt-0.5" id="edu-1-meta">English-taught programme · GPA so far: 1.9 (German scale) · Expected graduation: 2027</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[9px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="edu-2-date">2020 – 2024</div>
+            <div class="border-l-[2px] border-ink pl-2.5 min-w-0">
+              <div class="font-cond font-bold text-[10.5px] text-ink leading-tight" id="edu-2-title">B.Tech. Information Technology</div>
+              <div class="font-mono text-[8.5px] text-ink-soft leading-tight" id="edu-2-org">A. D. Patel Institute of Technology, Gujarat</div>
+              <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6] mt-0.5" id="edu-2-meta">India · Grade: 1.9 (converted to German scale)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="mt-3">
+        <div class="block-head">
+          <h2 class="font-cond font-bold text-[clamp(1.5rem,2.6vw,2.05rem)] text-paper uppercase tracking-[0.02em]" id="section-projects">Projects</h2>
+          <span class="block-sq" aria-hidden="true"></span>
+        </div>
+        <div class="mt-1.5 space-y-2.5">
+          <div id="project-1" class="project-item">
+            <div class="flex justify-between items-baseline">
+              <span class="font-mono text-[7.5px] text-stamp uppercase tracking-[0.14em]" id="p1-kind">KI-Agent</span>
+              <span class="font-mono text-[7.5px] text-graphite uppercase tracking-[0.14em]">§ project</span>
+            </div>
+            <div class="font-cond font-bold text-[10.5px] text-ink leading-tight" id="p1-title">Ardan-CLI: KI-Coding-Agent für das Terminal</div>
+            <div class="font-mono text-[8px] text-graphite uppercase tracking-[0.12em] mt-0.5" id="p1-stack">TypeScript, Node.js, MCP, LSP</div>
+            <ul class="mt-1 text-[9px] leading-[1.6] text-ink-soft list-disc list-outside ml-3 space-y-0.5">
+              <li id="p1-item-1">Agent mit Streaming, Plan-Modus, Sub-Agenten und Checkpoints; <strong>35 Werkzeuge</strong>.</li>
+              <li id="p1-item-2"><strong>8 LLM-Anbieter</strong> mit automatischem Failover; <strong>0 Laufzeit-Abhängigkeiten</strong>, MCP- und LSP-Client selbst implementiert.</li>
+              <li id="p1-item-3"><strong>8,1 ms</strong> Overhead pro Agent-Schritt (ohne Modellzeit); automatisierte Tests auf Linux, macOS und Windows.</li>
+            </ul>
+          </div>
+          <div id="project-2" class="project-item">
+            <div class="flex justify-between items-baseline">
+              <span class="font-mono text-[7.5px] text-stamp uppercase tracking-[0.14em]" id="p2-kind">Recherche-Engine</span>
+              <span class="font-mono text-[7.5px] text-graphite uppercase tracking-[0.14em]">§ project</span>
+            </div>
+            <div class="font-cond font-bold text-[10.5px] text-ink leading-tight" id="p2-title">Local Perplex: lokaler KI-Recherche-Assistent mit Quellenbelegen</div>
+            <div class="font-mono text-[8px] text-graphite uppercase tracking-[0.12em] mt-0.5" id="p2-stack">Python, FastAPI, SSE, SQLite, Ollama, Docker</div>
+            <ul class="mt-1 text-[9px] leading-[1.6] text-ink-soft list-disc list-outside ml-3 space-y-0.5">
+              <li id="p2-item-1">Durchsucht Web und eigene Dokumente (PDF, Word, Excel) und streamt Antworten mit Zitaten.</li>
+              <li id="p2-item-2"><strong>26 LLM-Anbieter</strong>, 7 Suchbackends, auf Wunsch vollständig offline betreibbar.</li>
+              <li id="p2-item-3"><strong>17× bessere Trefferqualität</strong> als meine erste Version (BEIR SciFact); Antwortseite in ca. <strong>200 ms</strong>; Wissensgraph mit <strong>77×</strong> schnelleren Schreibvorgängen.</li>
+            </ul>
+          </div>
+          <div id="project-3" class="project-item">
+            <div class="flex justify-between items-baseline">
+              <span class="font-mono text-[7.5px] text-stamp uppercase tracking-[0.14em]" id="p3-kind">RAG-System</span>
+              <span class="font-mono text-[7.5px] text-graphite uppercase tracking-[0.14em]">§ project</span>
+            </div>
+            <div class="font-cond font-bold text-[10.5px] text-ink leading-tight" id="p3-title">ANVITHA: lokale Wissensdatenbank mit belegten Antworten</div>
+            <div class="font-mono text-[8px] text-graphite uppercase tracking-[0.12em] mt-0.5" id="p3-stack">Python, FastAPI, Ollama, SQLite, BM25</div>
+            <ul class="mt-1 text-[9px] leading-[1.6] text-ink-soft list-disc list-outside ml-3 space-y-0.5">
+              <li id="p3-item-1">Macht PDF-, Text- und Markdown-Dateien zu einer vernetzten Wissensdatenbank; jede Antwort nennt die Seite der Originalquelle.</li>
+              <li id="p3-item-2">Jeder Satz der Antwort wird gegen die Quellen geprüft; nicht belegte Aussagen werden entfernt.</li>
+              <li id="p3-item-3">Fragen außerhalb des Themas werden in unter <strong>0,3 s</strong> abgelehnt, ohne Modellaufruf.</li>
+              <li id="p3-item-4">Notizen als editierbares Markdown mit vollständigem Änderungsprotokoll; läuft vollständig lokal über Ollama.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Master's thesis -->
+      <section class="mt-3">
+        <div class="block-head">
+          <h2 class="font-cond font-bold text-[clamp(1.5rem,2.6vw,2.05rem)] text-paper uppercase tracking-[0.02em]" id="section-thesis">Master's thesis · Ongoing</h2>
+          <span class="block-sq" aria-hidden="true"></span>
+        </div>
+        <div class="mt-1.5">
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[9px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="thesis-date">Research</div>
+            <div class="border-l-[2px] border-ink pl-2.5 min-w-0">
+              <div class="font-cond font-bold text-[10.5px] text-ink leading-tight" id="thesis-title">Ekdant: Reasoning Module for Language Models</div>
+              <div class="font-mono text-[8.5px] text-ink-soft leading-tight" id="thesis-org">Hochschule Heilbronn, supervised by a professor</div>
+              <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6] mt-0.5" id="thesis-meta">PyTorch, Hugging Face</div>
+              <ul class="mt-1 text-[9px] leading-[1.6] text-ink-soft list-disc list-outside ml-3 space-y-0.5">
+                <li id="thesis-item-1">Parallel debate module (4 paths, consensus) added as a final stage to SmolLM2-135M; <strong>+19.6M parameters</strong>.</li>
+                <li id="thesis-item-2">Controlled comparison against an architecture-matched baseline on medical question answering: the best variant leads on every metric, by a narrow margin.</li>
+                <li id="thesis-item-3">Literature base of 66 research papers.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- More projects -->
+      <section class="mt-3">
+        <div class="block-head">
+          <h2 class="font-cond font-bold text-[clamp(1.5rem,2.6vw,2.05rem)] text-paper uppercase tracking-[0.02em]" id="section-more-projects">More Projects</h2>
+          <span class="block-sq" aria-hidden="true"></span>
+        </div>
+        <div class="mt-1.5 space-y-2">
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[9px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="mp-1-date">AI Video Upscaling</div>
+            <div class="border-l-[2px] border-ink pl-2.5 min-w-0">
+              <div class="font-cond font-bold text-[10.5px] text-ink leading-tight" id="mp-1-title">Windows desktop application</div>
+              <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6] mt-0.5" id="mp-1-meta">Python, PyTorch · Video super-resolution with model selection; compared Real-ESRGAN variants using PSNR and SSIM.</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[9px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="mp-2-date">MNIST-MLOps</div>
+            <div class="border-l-[2px] border-ink pl-2.5 min-w-0">
+              <div class="font-cond font-bold text-[10.5px] text-ink leading-tight" id="mp-2-title">MLOps workflow demo</div>
+              <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6] mt-0.5" id="mp-2-meta">Python, PyTorch, Flask, SQLite · Incremental training, model version management, and a web dashboard.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Professional experience -->
+      <section class="mt-3">
+        <div class="block-head">
+          <h2 class="font-cond font-bold text-[clamp(1.5rem,2.6vw,2.05rem)] text-paper uppercase tracking-[0.02em]" id="section-experience">Professional Experience</h2>
+          <span class="block-sq" aria-hidden="true"></span>
+        </div>
+        <div class="mt-1.5 space-y-2">
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[9px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="exp-1-date">05/2024 – 02/2025</div>
+            <div class="border-l-[2px] border-ink pl-2.5 min-w-0">
+              <div class="font-cond font-bold text-[10.5px] text-ink leading-tight" id="exp-1-title">AI & Web Solutions Developer</div>
+              <div class="font-mono text-[8.5px] text-ink-soft leading-tight" id="exp-1-org">Aani Brothers Infotech, Surat, India · 10 months</div>
+              <ul class="mt-1 text-[9px] leading-[1.6] text-ink-soft list-disc list-outside ml-3 space-y-0.5">
+                <li id="exp-1-item-1">Built web applications that turn business requirements into user interfaces and workflows, including AI-enabled features.</li>
+                <li id="exp-1-item-2">Conducted user research, wireframing, and prototyping; optimized designs for usability.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[9px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="exp-2-date">12/2023 – 04/2024</div>
+            <div class="border-l-[2px] border-ink pl-2.5 min-w-0">
+              <div class="font-cond font-bold text-[10.5px] text-ink leading-tight" id="exp-2-title">Deep Learning Intern</div>
+              <div class="font-mono text-[8.5px] text-ink-soft leading-tight" id="exp-2-org">PD Avenue, Surat, India · 5 months</div>
+              <ul class="mt-1 text-[9px] leading-[1.6] text-ink-soft list-disc list-outside ml-3 space-y-0.5">
+                <li id="exp-2-item-1">Built a residual-block CNN (TensorFlow/Keras) for age and gender classification on <strong>22,000+ images</strong>; raised accuracy from <strong>71% to 79%</strong>.</li>
+                <li id="exp-2-item-2">Cut training time on V100 GPUs by <strong>20%</strong> (learning-rate scheduling, larger batch size) with no loss of accuracy.</li>
+                <li id="exp-2-item-3">Identified and fixed a data-leakage issue.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[9px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="exp-3-date">05/2023 – 06/2023</div>
+            <div class="border-l-[2px] border-ink pl-2.5 min-w-0">
+              <div class="font-cond font-bold text-[10.5px] text-ink leading-tight" id="exp-3-title">Machine Learning Intern</div>
+              <div class="font-mono text-[8.5px] text-ink-soft leading-tight" id="exp-3-org">Dotcom IoT LLP, Surat, India · 2 months</div>
+              <ul class="mt-1 text-[9px] leading-[1.6] text-ink-soft list-disc list-outside ml-3 space-y-0.5">
+                <li id="exp-3-item-1">YOLOv8n object detection on a CPU-only edge device (Intel Core i7): 720p video at <strong>28–32 FPS</strong>; <strong>2.4× higher throughput</strong> than YOLOv5s.</li>
+                <li id="exp-3-item-2">Curated and annotated <strong>3,000+ images</strong> across five vehicle classes.</li>
+                <li id="exp-3-item-3">Reduced false positives in low light by <strong>18%</strong> through IoU and NMS tuning.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="mt-3">
+        <div class="block-head">
+          <h2 class="font-cond font-bold text-[clamp(1.5rem,2.6vw,2.05rem)] text-paper uppercase tracking-[0.02em]" id="section-skills">Skills</h2>
+          <span class="block-sq" aria-hidden="true"></span>
+        </div>
+        <div class="mt-1.5 space-y-1">
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[8.5px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="skill-prog-date">Programming</div>
+            <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6]" id="skill-prog-val">Python, TypeScript, Node.js, SQL, Bash</div>
+          </div>
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[8.5px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="skill-eng-date">Engineering</div>
+            <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6]" id="skill-eng-val">Git, GitHub Actions (CI/CD), Docker, Linux, pytest, REST APIs, FastAPI, Flask, streaming (SSE), JSON-RPC</div>
+          </div>
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[8.5px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="skill-ml-date">ML & Vision</div>
+            <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6]" id="skill-ml-val">PyTorch, TensorFlow/Keras, Hugging Face Transformers, YOLOv8, CNNs with residual blocks, object detection, super-resolution (Real-ESRGAN), OpenCV, data annotation, hyperparameter tuning, learning-rate scheduling, overfitting analysis</div>
+          </div>
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[8.5px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="skill-llm-date">LLM & Agents</div>
+            <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6]" id="skill-llm-val">RAG systems, retrieval (BM25, embeddings), knowledge graphs, source-grounded answering, prompt engineering, fine-tuning, small language models (SmolLM2), AI agents with tool use (ReAct), Model Context Protocol (MCP), Anthropic API, OpenAI-compatible APIs, Ollama</div>
+          </div>
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[8.5px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="skill-eval-date">Evaluation & Research</div>
+            <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6]" id="skill-eval-val">A/B experiment design, model evaluation (accuracy, latency, throughput, PSNR/SSIM, perplexity, ROUGE-L), literature review</div>
+          </div>
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[8.5px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="skill-db-date">Databases & UX</div>
+            <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6]" id="skill-db-val">SQLite, PostgreSQL, MongoDB, NumPy · user research, wireframing, prototyping, usability</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certifications -->
+      <section class="mt-3">
+        <div class="block-head">
+          <h2 class="font-cond font-bold text-[clamp(1.5rem,2.6vw,2.05rem)] text-paper uppercase tracking-[0.02em]" id="section-certifications">Certifications</h2>
+          <span class="block-sq" aria-hidden="true"></span>
+        </div>
+        <div class="mt-1.5 space-y-1">
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[8.5px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="cert-2026-date">2026</div>
+            <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6]" id="cert-2026-val">Claude with the Anthropic API · Model Context Protocol: Advanced Topics (both Anthropic)</div>
+          </div>
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[8.5px] text-ink leading-[1.5] uppercase tabular-nums pt-px" id="cert-2025-date">2025</div>
+            <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6]" id="cert-2025-val">Machine Learning with Python (IBM) · Fundamentals of Data Science (Databricks)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Languages -->
+      <section class="mt-3">
+        <div class="block-head">
+          <h2 class="font-cond font-bold text-[clamp(1.5rem,2.6vw,2.05rem)] text-paper uppercase tracking-[0.02em]" id="section-languages">Languages</h2>
+          <span class="block-sq" aria-hidden="true"></span>
+        </div>
+        <div class="mt-1.5">
+          <div class="grid grid-cols-[46mm_1fr] gap-2">
+            <div class="font-cond font-bold text-[8.5px] text-ink leading-[1.5] uppercase tabular-nums pt-px"></div>
+            <div class="font-mono text-[8.5px] text-ink-soft leading-[1.6]" id="lang-val"><strong>English:</strong> fluent · <strong>German:</strong> A2–B1 · <strong>Hindi:</strong> fluent · <strong>Gujarati:</strong> native</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 mx-6 md:mx-12 mt-16 md:mt-24 border-t-[1.5px] border-ink py-7 flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
+      <p class="font-mono text-[10px] tracking-[0.24em] uppercase text-ink" id="footer-postal">Heilbronn, Germany</p>
+      <a class="font-mono text-[10px] tracking-[0.16em] uppercase text-graphite hover:text-stamp underline decoration-dotted underline-offset-4" href="https://github.com/N0t-Harshil/N0t-Harshil" target="_blank" rel="noreferrer" id="footer-sources">Sources</a>
+      <p class="font-mono text-[10px] tracking-[0.14em] uppercase text-graphite max-w-xs" id="footer-nophone">No phone</p>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
