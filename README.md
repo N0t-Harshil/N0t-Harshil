@@ -2,9 +2,17 @@
 
 <img src="assets/card.svg" alt="Harshil Gorasiya — AI / ML Engineer, Heilbronn, Germany" width="100%">
 
-<br>
+<br><br>
 
-<img src="assets/intro.svg" alt="AI / ML Engineer · Heilbronn, Germany — I build AI systems from scratch, so you don't have to. Inventing better AI experiences — solving the problems that hold them back." width="100%">
+<mark>$\Huge\texttt{AI\ /\ ML\ ENGINEER}\quad{\color{red}{\texttt{·}}}\quad\texttt{Heilbronn,\ Germany}$</mark>
+
+<br><br>
+
+<mark>$\Large\textsf{I\ build\ AI\ systems\ from\ scratch,\ so\ you\ don't\ have\ to.}$</mark>
+
+<br><br>
+
+<mark>$\large\texttt{Inventing\ better\ AI\ experiences}\quad{\color{red}{\texttt{—}}}\quad\texttt{solving\ the\ problems\ that\ hold\ them\ back.}$</mark>
 
 <br><br>
 

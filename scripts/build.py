@@ -16,7 +16,6 @@ import sys
 import urllib.request
 
 from fontTools import subset
-from fontTools.ttLib import TTFont
 from PIL import Image, ImageOps
 
 logging.getLogger("fontTools.subset").setLevel(logging.ERROR)  # 'FFTM/meta NOT subset' noise
@@ -69,59 +68,6 @@ def face(font, family, text):
     buf = io.BytesIO()
     subset.save_font(f, buf, opts)
     return f"@font-face{{font-family:{family};src:url(data:font/woff2;base64,{base64.b64encode(buf.getvalue()).decode()}) format('woff2')}}"
-
-
-def text_width(font, text, size, tracking=0.0):
-    """Advance width of text in a TTF, including letter-spacing."""
-    f = TTFont(str(FONTS / font))
-    cmap = f.getBestCmap()
-    hmtx = f["hmtx"].metrics
-    upm = f["head"].unitsPerEm
-    w = sum(hmtx[cmap[ord(c)]][0] for c in text if ord(c) in cmap) * size / upm
-    return w + tracking * max(0, len(text) - 1)
-
-
-def intro():
-    """Highlighted intro lines for README.md: dark ink bars, light cream text.
-
-    Uses explicit colors so it stays legible in both GitHub light and dark mode
-    (GitHub strips inline CSS and blocks MathJax \\colorbox).
-    """
-    W, H = 1200, 320
-    role, place = ROLE.upper(), "Heilbronn, Germany"
-    l1 = f"{role}   ·   {place}"
-    l2, l3 = TAGLINE, TAGLINE2
-
-    def bar(y, h, text, font, cls, size, tracking, fill, parts, tab=STAMP):
-        tw = text_width(font, text, size, tracking)
-        bw = tw + 52  # 26px padding on each side
-        x = (W - bw) / 2
-        baseline = y + h / 2 + size * 0.35
-        # offset graphite edge keeps the dark bar visible on GitHub dark theme
-        svg = [f'<rect x="{x + 3:.1f}" y="{y + 3:.1f}" width="{bw:.1f}" height="{h}" fill="{GRAPHITE}" opacity="0.45"/>',
-               f'<rect x="{x:.1f}" y="{y}" width="{bw:.1f}" height="{h}" fill="{fill}" stroke="{GRAPHITE}" stroke-width="1.2"/>',
-               f'<rect x="{x:.1f}" y="{y}" width="6" height="{h}" fill="{tab}"/>']
-        # parts: (substring, color) segments laid out sequentially
-        cx = x + 26
-        for seg, color in parts:
-            sw = text_width(font, seg, size, tracking)
-            svg.append(f'<text x="{cx:.1f}" y="{baseline:.1f}" class="{cls}" '
-                       f'font-size="{size}" letter-spacing="{tracking}" fill="{color}">{html.escape(seg)}</text>')
-            cx += sw
-        return "".join(svg)
-
-    css = (face(MONO, "M", MONO_CHARS) + face(SERIF, "S", ASCII + "üÜ·–—°é")
-           + f".m{{font-family:M,Consolas,monospace}}.s{{font-family:S,Georgia,serif}}")
-    body = "\n".join([
-        bar(50, 56, l1, MONO, "m", 26, 2.0, INK,
-            [(role, PAPER_HI), ("   ", PAPER_HI), ("·", "#F0A79A"), ("   ", PAPER_HI), (place, PAPER_LO)]),
-        bar(130, 68, l2, SERIF, "s", 36, 0.0, INK, [(l2, PAPER_HI)]),
-        bar(222, 50, l3, MONO, "m", 19, 0.5, INK_SOFT,
-            [("Inventing better AI experiences ", PAPER_HI), ("—", "#F0A79A"),
-             (" solving the problems that hold them back.", PAPER_LO)]),
-    ])
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-            f'aria-label="{ROLE}, {place}. {TAGLINE} {TAGLINE2}">\n<style>{css}</style>\n{body}\n</svg>\n')
 
 
 def portrait_data_uri(size=420):
@@ -316,7 +262,7 @@ def card(s):
 <text x="{m}" y="644" class="m footer">GITHUB.COM/{USER.upper()}</text>
 <text x="{right}" y="644" class="m footer" text-anchor="end">UPDATED DAILY · SHEET 01/01</text>'''
 
-    css = (face(SERIF, "S", ASCII + "üÜ·–—°é") + face(MONO, "M", MONO_CHARS)
+    css = (face(SERIF, "S", " ".join(NAME)) + face(MONO, "M", MONO_CHARS)
            + f".m{{font-family:M,Consolas,monospace}}"
            f".top-id{{font-size:11px;letter-spacing:0.18em;fill:{INK}}}"
            f".top-mid{{font-size:9px;letter-spacing:0.2em;fill:{GRAPHITE}}}"
@@ -334,10 +280,8 @@ def card(s):
 
 
 def main():
-    s = stats("--offline" in sys.argv)
-    (ASSETS / "card.svg").write_text(card(s), encoding="utf-8")
-    (ASSETS / "intro.svg").write_text(intro(), encoding="utf-8")
-    print("built assets/card.svg and assets/intro.svg")
+    (ASSETS / "card.svg").write_text(card(stats("--offline" in sys.argv)), encoding="utf-8")
+    print("built assets/card.svg")
 
 
 if __name__ == "__main__":
