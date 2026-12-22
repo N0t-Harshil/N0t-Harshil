@@ -1,6 +1,8 @@
-"""Build assets/card.svg: the profile card (name in dotted 3D type, ASCII portrait, live stats).
-Fonts (DM Serif Display, IBM Plex Mono; SIL OFL, see fonts/) are embedded and subset, because GitHub images
-cannot load web fonts. Numbers come from GitHub; run daily by .github/workflows/refresh.yml.
+"""Build assets/card.svg: the profile card (engineering drawing sheet style).
+
+Fonts (DM Serif Display, IBM Plex Mono; SIL OFL, see fonts/) are embedded and
+subset, because GitHub images cannot load web fonts. Numbers come from GitHub;
+run daily by .github/workflows/refresh.yml.
     python scripts/build.py [--offline]"""
 import base64
 import html
@@ -20,17 +22,23 @@ logging.getLogger("fontTools.subset").setLevel(logging.ERROR)  # 'FFTM/meta NOT 
 
 USER = "N0t-Harshil"
 NAME = ("Harshil", "Gorasiya")
-STACK = "Python / PyTorch / TypeScript"
-PLACE = "Heilbronn, Germany"
+STACK = "Python · PyTorch · LLM · RAG · Computer Vision"
+TAGLINE = "I build AI systems from scratch, so you don't have to."
+TAGLINE2 = "Inventing better AI experiences and solving the problems that hold them back."
+ROLE = "AI / ML Engineer"
+PLACE = "Heilbronn, Germany · Open to work"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS, FONTS = ROOT / "assets", ROOT / "fonts"
 SERIF, MONO = "DMSerifDisplay-Regular.ttf", "IBMPlexMono-Medium.ttf"
 
-BG, BG2, EDGE = "#0a1322", "#0e1a2f", "#1d2b45"
-TEXT, DIM, FAINT = "#e6ecf5", "#8193ad", "#55667f"
-DOTS, DEPTH = "#eef2f8", "#22355a"
-BLUE = ["#2a4068", "#3b5888", "#5075ab", "#6890c8", "#86aada", "#a6c3ea", "#c8daf6", "#eaf1fd"]
+# Engineering drawing sheet palette (matches harshil-0011.github.io/My-Portfolio)
+PAPER, PAPER_HI, PAPER_LO = "#f6f4ee", "#fcfbf7", "#ece8dc"
+INK, INK_SOFT, GRAPHITE = "#16130e", "#453f33", "#7c766a"
+STAMP = "#b3291e"
 
+# All glyphs the SVG can render (kept broad so nothing ever falls back to a system font)
+ASCII = "".join(chr(c) for c in range(32, 127))
+MONO_CHARS = ASCII + "üÜ·–—°é"
 
 def get(url, accept="application/json"):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 profile-card", "Accept": accept})
@@ -62,76 +70,211 @@ def face(font, family, text):
     return f"@font-face{{font-family:{family};src:url(data:font/woff2;base64,{base64.b64encode(buf.getvalue()).decode()}) format('woff2')}}"
 
 
-def ascii_portrait(x0, y0, cols=78, rows=50, lh=7.4):
-    """The avatar as ASCII in shades of blue: bright areas get dense, light characters."""
-    img = Image.open(ASSETS / "avatar.jpg").convert("L").crop((70, 52, 362, 344))  # face, without the watermark
-    px = ImageOps.autocontrast(img, cutoff=1).resize((cols, rows), Image.LANCZOS).load()
-    ramp = " .:-=+*#%@"
-    out = []
-    for y in range(rows):
-        runs = []
-        for x in range(cols):
+def portrait_data_uri(size=420):
+    """Soft duotone photo used as a blurred underlayer for depth."""
+    img = Image.open(ASSETS / "avatar.jpg").convert("L").crop((70, 52, 362, 344))
+    img = ImageOps.autocontrast(img, cutoff=2).resize((size, size), Image.LANCZOS)
+    tones = [
+        (0, (22, 19, 14)),      # ink
+        (110, (58, 54, 46)),    # deep ink-soft
+        (185, (124, 118, 106)), # graphite
+        (255, (236, 232, 220)), # paper-lo highlight
+    ]
+    px = img.load()
+    out = Image.new("RGB", (size, size))
+    o = out.load()
+    for y in range(size):
+        for x in range(size):
             v = px[x, y]
-            ch, col = ramp[v * (len(ramp) - 1) // 255], BLUE[v * (len(BLUE) - 1) // 255]
-            if runs and (runs[-1][1] == col or ch == " "):
-                runs[-1][0] += ch
-            else:
-                runs.append([ch, col])
-        out.append(f'<text x="{x0}" y="{y0 + y * lh:.1f}" class="m art">'
-                   + "".join(f'<tspan fill="{c}">{html.escape(s)}</tspan>' for s, c in runs) + "</text>")
+            for i in range(len(tones) - 1):
+                v0, c0 = tones[i]
+                v1, c1 = tones[i + 1]
+                if v <= v1 or i == len(tones) - 2:
+                    t = 0 if v1 == v0 else max(0, min(1, (v - v0) / (v1 - v0)))
+                    o[x, y] = tuple(int(c0[j] + (c1[j] - c0[j]) * t) for j in range(3))
+                    break
+    buf = io.BytesIO()
+    out.save(buf, format="PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def portrait_shapes(cx, cy, r, step=5):
+    """Geometric halftone portrait: dense 3-tone dots with an offset shadow for 3D depth."""
+    img = Image.open(ASSETS / "avatar.jpg").convert("L").crop((70, 52, 362, 344))
+    img = ImageOps.autocontrast(img, cutoff=2).resize((120, 120), Image.LANCZOS)
+    px = img.load()
+    w, h = img.size
+
+    main = {INK: [], INK_SOFT: [], GRAPHITE: []}
+    shadow = []  # offset depth layer
+    n = int((r * 2) / step)
+    for j in range(n + 1):
+        for i in range(n + 1):
+            x = cx - r + i * step
+            y = cy - r + j * step
+            if (x - cx) ** 2 + (y - cy) ** 2 > (r - 4) ** 2:
+                continue
+            sx = min(w - 1, max(0, int((i / n) * (w - 1))))
+            sy = min(h - 1, max(0, int((j / n) * (h - 1))))
+            v = (px[sx, sy] / 255) ** 0.78  # 0 dark .. 1 light
+
+            # denser dots + more size steps for 3D volume
+            if v < 0.18:
+                main[INK].append((x, y, 2.8)); shadow.append((x + 1.6, y + 1.6, 2.8))
+            elif v < 0.32:
+                main[INK].append((x, y, 2.3)); shadow.append((x + 1.5, y + 1.5, 2.3))
+            elif v < 0.46:
+                main[INK_SOFT].append((x, y, 2.0)); shadow.append((x + 1.3, y + 1.3, 2.0))
+            elif v < 0.60:
+                main[INK_SOFT].append((x, y, 1.6))
+            elif v < 0.72:
+                main[GRAPHITE].append((x, y, 1.4))
+            elif v < 0.82:
+                main[GRAPHITE].append((x, y, 1.0))
+            elif v < 0.90:
+                main[GRAPHITE].append((x, y, 0.7))
+            # else highlight = paper shows through
+
+    def circle_path(points):
+        parts = []
+        for x, y, rr in points:
+            parts.append(f"M{x - rr:.1f},{y:.1f}a{rr:.1f},{rr:.1f} 0 1,0 {rr * 2:.1f},0a{rr:.1f},{rr:.1f} 0 1,0 {-rr * 2:.1f},0")
+        return "".join(parts)
+
+    out = []
+    # construction lines for engineering-drawing feel
+    for rr in (r * 0.35, r * 0.68):
+        out.append(f'<circle cx="{cx}" cy="{cy}" r="{rr:.1f}" fill="none" stroke="{GRAPHITE}" stroke-width="0.35" opacity="0.16"/>')
+    out.append(f'<line x1="{cx - r + 6}" y1="{cy}" x2="{cx + r - 6}" y2="{cy}" stroke="{GRAPHITE}" stroke-width="0.35" opacity="0.10"/>')
+    out.append(f'<line x1="{cx}" y1="{cy - r + 6}" x2="{cx}" y2="{cy + r - 6}" stroke="{GRAPHITE}" stroke-width="0.35" opacity="0.10"/>')
+
+    # 3D shadow pass (offset dots)
+    if shadow:
+        out.append(f'<path d="{circle_path(shadow)}" fill="{STAMP}" opacity="0.14"/>')
+    # main halftone passes (light -> dark)
+    for color, alpha in ((GRAPHITE, 0.70), (INK_SOFT, 0.86), (INK, 0.94)):
+        pts = main[color]
+        if pts:
+            out.append(f'<path d="{circle_path(pts)}" fill="{color}" opacity="{alpha}"/>')
     return "".join(out)
+
+
+def crop_marks(x, y, w, h, s=10):
+    """Single crisp registration ticks just outside the four frame corners."""
+    return "".join([
+        f'<path d="M{x} {y - 3} L{x} {y - s} M{x - 3} {y} L{x - s} {y}"/>',
+        f'<path d="M{x + w} {y - 3} L{x + w} {y - s} M{x + w + 3} {y} L{x + w + s} {y}"/>',
+        f'<path d="M{x} {y + h + 3} L{x} {y + h + s} M{x - 3} {y + h} L{x - s} {y + h}"/>',
+        f'<path d="M{x + w} {y + h + 3} L{x + w} {y + h + s} M{x + w + 3} {y + h} L{x + w + s} {y + h}"/>',
+    ])
 
 
 def card(s):
     W, H = 1200, 680
-    cx, cy = 880, 268
-    name_text = "".join(NAME)
-    mono_text = (f"{USER.upper()} / BUILDING FROM SCRATCH @{USER.lower()} HELLO, WORLD. I'M {STACK} {PLACE} "
-                 f"REPOSITORIES STARS CONTRIBUTIONS FOLLOWERS {s['repos']} {s['stars']} {s['contrib']} {s['followers']}"
-                 " .:-=+*#%@ github.com/" + USER.lower())
+    fx, fy, fw, fh = 18, 18, W - 36, H - 36
+    m = 48  # content margin
+    right = W - m
 
-    def name(word, y):
-        depth = "".join(f'<text x="{78 + i}" y="{y + i}" class="nm" fill="{DEPTH}">{word}</text>' for i in range(8, 0, -1))
-        return depth + f'<text x="78" y="{y}" class="nm" fill="url(#dots)">{word}</text>'
+    # portrait disc, right side of the main band
+    cx, cy, r = 990, 286, 150
 
-    rings = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{EDGE}" stroke-opacity="{o}"/>'
-                    for r, o in [(196, .9), (226, .6), (256, .35)])
-    cols = [("REPOSITORIES", s["repos"]), ("STARS", s["stars"]), ("CONTRIBUTIONS", s["contrib"]),
-            ("FOLLOWERS", s["followers"])]
-    row = ""
-    for i, (k, v) in enumerate(cols):
-        x = 78 + i * 270
-        row += (f'<text x="{x}" y="582" class="m lbl">{k}</text>'
-                f'<text x="{x}" y="624" class="m num">{v}</text>')
-        if i:
-            row += f'<circle cx="{x - 36}" cy="578" r="2.5" fill="{BLUE[2]}"/>'
+    # GEPRÜFT approval stamp, overlapping the lower-left of the disc for depth
+    sx, sy, sr = cx - 126, cy + 110, 46
+    stamp = (f'<g transform="translate({sx}, {sy}) rotate(-12)">'
+             f'<circle cx="5" cy="5" r="{sr}" fill="{INK}" opacity="0.08"/>'
+             f'<circle cx="0" cy="0" r="{sr}" fill="{PAPER}" fill-opacity="0.90" stroke="{STAMP}" stroke-width="2.5"/>'
+             f'<circle cx="0" cy="0" r="{sr - 4.5}" fill="none" stroke="{STAMP}" stroke-width="0.9" stroke-dasharray="2.5,2.5"/>'
+             f'<text x="0" y="-4" class="m stamp-text" text-anchor="middle">GEPRÜFT</text>'
+             f'<text x="0" y="14" class="m stamp-date" text-anchor="middle">05.11.2026</text>'
+             f'</g>')
+
+    # registration ticks around the portrait
+    ticks = "".join([
+        f'<line x1="{cx - r - 12}" y1="{cy}" x2="{cx - r - 4}" y2="{cy}" stroke="{STAMP}" stroke-width="1.5"/>',
+        f'<line x1="{cx + r + 4}" y1="{cy}" x2="{cx + r + 12}" y2="{cy}" stroke="{STAMP}" stroke-width="1.5"/>',
+        f'<line x1="{cx}" y1="{cy - r - 12}" x2="{cx}" y2="{cy - r - 4}" stroke="{STAMP}" stroke-width="1.5"/>',
+        f'<line x1="{cx}" y1="{cy + r + 4}" x2="{cx}" y2="{cy + r + 12}" stroke="{STAMP}" stroke-width="1.5"/>',
+    ])
+
     body = f'''<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG2}"/></linearGradient>
-  <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.9" fill="{DOTS}"/></pattern>
-  <radialGradient id="glow"><stop offset="0" stop-color="{BLUE[2]}" stop-opacity=".28"/><stop offset="1" stop-color="{BLUE[2]}" stop-opacity="0"/></radialGradient>
-  <clipPath id="disc"><circle cx="{cx}" cy="{cy}" r="194"/></clipPath>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{PAPER_HI}"/><stop offset="1" stop-color="{PAPER}"/></linearGradient>
+  <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="0.7" fill="{INK}" opacity="0.05"/></pattern>
+  <clipPath id="disc"><circle cx="{cx}" cy="{cy}" r="{r - 2}"/></clipPath>
+  <filter id="photo-blur" x="-10%" y="-10%" width="130%" height="130%">
+    <feGaussianBlur stdDeviation="6"/>
+  </filter>
 </defs>
-<rect width="{W}" height="{H}" rx="20" fill="url(#bg)"/>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="20" fill="none" stroke="{EDGE}"/>
-<text x="78" y="72" class="m tag">{USER.upper()}  /  BUILDING FROM SCRATCH</text>
-<text x="{W - 78}" y="72" class="m tag" text-anchor="end">@{USER.lower()}</text>
-<text x="80" y="156" class="m tag" fill="{DIM}">HELLO, WORLD. I'M<tspan class="cur"> _</tspan></text>
-{name(NAME[0], 262)}
-{name(NAME[1], 370)}
-<text x="80" y="434" class="m" font-size="17" fill="{TEXT}">{STACK}</text>
-<text x="80" y="464" class="m" font-size="14" fill="{FAINT}">{PLACE}</text>
-<circle cx="{cx}" cy="{cy}" r="270" fill="url(#glow)"/>
-{rings}
-<g clip-path="url(#disc)">{ascii_portrait(cx - 196, cy - 184)}<rect class="scan" x="{cx - 200}" y="{cy - 200}" width="400" height="3" fill="{BLUE[5]}" opacity=".35"/></g>
-<line x1="78" y1="530" x2="{W - 78}" y2="530" stroke="{EDGE}"/>
-{row}
-<text x="{W - 78}" y="652" class="m tag" text-anchor="end" font-size="11">github.com/{USER.lower()}</text>'''
-    css = (face(SERIF, "S", name_text) + face(MONO, "M", mono_text)
-           + f".m{{font-family:M,Consolas,monospace}} .tag{{font-size:13px;letter-spacing:.3em;fill:{FAINT}}}"
-           f".nm{{font-family:S,Georgia,serif;font-size:118px}} .lbl{{font-size:12px;letter-spacing:.3em;fill:{FAINT}}}"
-           f".num{{font-size:30px;fill:{TEXT}}} .art{{font-size:8.4px;white-space:pre}}"
-           f".cur{{animation:b 1.1s steps(1) infinite}} @keyframes b{{50%{{opacity:0}}}}"
-           f".scan{{animation:sc 6s linear infinite}} @keyframes sc{{from{{transform:translateY(0)}}to{{transform:translateY(400px)}}}}")
+<rect width="{W}" height="{H}" fill="url(#bg)"/>
+<rect width="{W}" height="{H}" fill="url(#grain)" pointer-events="none"/>
+
+<!-- sheet frame -->
+<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" fill="none" stroke="{INK}" stroke-width="1.5"/>
+<rect x="{fx + 8}" y="{fy + 8}" width="{fw - 16}" height="{fh - 16}" fill="none" stroke="{GRAPHITE}" stroke-width="0.5" opacity="0.45"/>
+<g stroke="{INK}" stroke-width="1.2" fill="none">{crop_marks(fx, fy, fw, fh)}</g>
+
+<!-- top sheet bar -->
+<rect x="{fx + 8}" y="{fy + 8}" width="{fw - 16}" height="38" fill="{PAPER_LO}" opacity="0.6"/>
+<line x1="{fx + 8}" y1="64" x2="{fx + fw - 8}" y2="64" stroke="{INK}" stroke-width="0.8" opacity="0.55"/>
+<text x="{m}" y="47" class="m top-id">{USER.upper()}</text>
+<text x="{W // 2}" y="47" class="m top-mid" text-anchor="middle">PROFILE SHEET · 01 / 01</text>
+<text x="{right}" y="47" class="m top-id" text-anchor="end">@{USER.lower()}</text>
+
+<!-- identity block -->
+<rect x="{m}" y="104" width="10" height="10" fill="{STAMP}"/>
+<text x="{m + 22}" y="113" class="m eyebrow">{ROLE.upper()} · {PLACE.upper()}</text>
+<text x="{m - 4}" y="222" class="name">{NAME[0]}</text>
+<text x="{m - 4}" y="312" class="name">{NAME[1]}</text>
+<line x1="{m}" y1="344" x2="{m + 64}" y2="344" stroke="{STAMP}" stroke-width="2.5"/>
+<text x="{m}" y="378" class="m tagline">{TAGLINE}</text>
+<text x="{m}" y="400" class="m tagline">{TAGLINE2}</text>
+<text x="{m}" y="436" class="m stack">{STACK}</text>
+
+<!-- portrait (blurred photo underlayer + dense 3-tone halftone dots for 3D depth) -->
+{ticks}
+<circle cx="{cx + 5}" cy="{cy + 6}" r="{r + 1}" fill="{INK}" opacity="0.10"/>
+<circle cx="{cx}" cy="{cy}" r="{r}" fill="{PAPER_LO}"/>
+<g clip-path="url(#disc)">
+  <image href="{portrait_data_uri()}" x="{cx - r}" y="{cy - r}" width="{r * 2}" height="{r * 2}" preserveAspectRatio="xMidYMid slice" filter="url(#photo-blur)" opacity="0.72"/>
+  {portrait_shapes(cx, cy, r)}
+</g>
+<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{INK}" stroke-width="1.5"/>
+<circle cx="{cx}" cy="{cy}" r="{r - 5}" fill="none" stroke="{GRAPHITE}" stroke-width="0.5" opacity="0.6"/>
+{stamp}
+
+<!-- stats band -->
+<line x1="{fx + 8}" y1="500" x2="{fx + fw - 8}" y2="500" stroke="{INK}" stroke-width="2"/>
+<line x1="{fx + 8}" y1="505" x2="{fx + fw - 8}" y2="505" stroke="{INK}" stroke-width="0.5" opacity="0.5"/>'''
+
+    cols = [("REPOSITORIES", s["repos"]), ("STARS", s["stars"]),
+            ("CONTRIBUTIONS", s["contrib"]), ("FOLLOWERS", s["followers"])]
+    band_x, band_w = fx + 8, fw - 16
+    col_w = band_w / len(cols)
+    for i, (k, v) in enumerate(cols):
+        x = band_x + i * col_w
+        mid = x + col_w / 2
+        if i:
+            body += f'<line x1="{x:.1f}" y1="518" x2="{x:.1f}" y2="604" stroke="{GRAPHITE}" stroke-width="0.6" opacity="0.55"/>'
+        body += (f'<text x="{mid:.1f}" y="536" class="m kpi-label" text-anchor="middle">{k}</text>'
+                 f'<text x="{mid:.1f}" y="584" class="m kpi-value" text-anchor="middle">{v}</text>')
+
+    body += f'''
+<line x1="{fx + 8}" y1="616" x2="{fx + fw - 8}" y2="616" stroke="{INK}" stroke-width="1.2" opacity="0.75"/>
+<text x="{m}" y="644" class="m footer">GITHUB.COM/{USER.upper()}</text>
+<text x="{right}" y="644" class="m footer" text-anchor="end">UPDATED DAILY · SHEET 01/01</text>'''
+
+    css = (face(SERIF, "S", " ".join(NAME)) + face(MONO, "M", MONO_CHARS)
+           + f".m{{font-family:M,Consolas,monospace}}"
+           f".top-id{{font-size:11px;letter-spacing:0.18em;fill:{INK}}}"
+           f".top-mid{{font-size:9px;letter-spacing:0.2em;fill:{GRAPHITE}}}"
+           f".eyebrow{{font-size:10px;letter-spacing:0.20em;fill:{STAMP}}}"
+           f".name{{font-family:S,Georgia,serif;font-size:90px;fill:{INK}}}"
+           f".tagline{{font-size:13px;letter-spacing:0.03em;fill:{INK_SOFT}}}"
+           f".stack{{font-size:11px;letter-spacing:0.13em;fill:{STAMP}}}"
+           f".stamp-text{{font-size:11px;letter-spacing:0.18em;fill:{STAMP}}}"
+           f".stamp-date{{font-size:8px;letter-spacing:0.14em;fill:{STAMP}}}"
+           f".kpi-label{{font-size:9px;letter-spacing:0.18em;fill:{GRAPHITE}}}"
+           f".kpi-value{{font-size:34px;fill:{INK};font-variant-numeric:tabular-nums}}"
+           f".footer{{font-size:9px;letter-spacing:0.16em;fill:{GRAPHITE}}}")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
             f'aria-label="{NAME[0]} {NAME[1]}: {STACK}, {PLACE}">\n<style>{css}</style>\n{body}\n</svg>\n')
 
