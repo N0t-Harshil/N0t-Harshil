@@ -279,24 +279,24 @@ def card(s):
             f'aria-label="{NAME[0]} {NAME[1]}: {STACK}, {PLACE}">\n<style>{css}</style>\n{body}\n</svg>\n')
 
 
-def project_card():
-    """Build the companion projects card shown below the profile card in README."""
-    W, H = 1200, 480
+def companion_card(kind):
+    """Build an intro card or one directly linked project card for the README."""
+    W, H = 1200, 230 if kind == "intro" else 250
     fx, fy, fw, fh = 18, 18, W - 36, H - 36
     m, right = 48, W - 48
-    css = (face(SERIF, "S", " ".join(NAME) + " BHOLE ARDAN-CLI") + face(MONO, "M", MONO_CHARS)
+    css = (face(SERIF, "S", " ".join(NAME) + " BHOLE ARDAN CLI") + face(MONO, "M", MONO_CHARS)
            + f".m{{font-family:M,Consolas,monospace}}"
            + f".top-id{{font-size:11px;letter-spacing:0.18em;fill:{INK}}}"
            + f".top-mid{{font-size:9px;letter-spacing:0.2em;fill:{GRAPHITE}}}"
            + f".eyebrow{{font-size:10px;letter-spacing:0.2em;fill:{STAMP}}}"
            + f".headline{{font-family:S,Georgia,serif;font-size:32px;fill:{INK}}}"
            + f".tagline{{font-size:12px;letter-spacing:0.03em;fill:{INK_SOFT}}}"
-           + f".project-title{{font-family:S,Georgia,serif;font-size:23px;fill:{INK}}}"
-           + f".project-copy{{font-size:10px;letter-spacing:0.08em;fill:{INK_SOFT}}}"
-           + f".project-detail{{font-size:9px;letter-spacing:0.07em;fill:{GRAPHITE}}}"
-           + f".link-label{{font-size:9px;letter-spacing:0.08em;fill:{PAPER_HI}}}"
+           + f".project-title{{font-family:S,Georgia,serif;font-size:31px;fill:{INK}}}"
+           + f".project-copy{{font-size:12px;letter-spacing:0.09em;fill:{INK_SOFT}}}"
+           + f".project-detail{{font-size:10px;letter-spacing:0.08em;fill:{GRAPHITE}}}"
+           + f".project-link{{font-size:9px;letter-spacing:0.12em;fill:{STAMP}}}"
            + f".footer{{font-size:9px;letter-spacing:0.16em;fill:{GRAPHITE}}}")
-    body = f'''<defs>
+    base = f'''<defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{PAPER_HI}"/><stop offset="1" stop-color="{PAPER}"/></linearGradient>
   <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="0.7" fill="{INK}" opacity="0.05"/></pattern>
 </defs>
@@ -307,38 +307,47 @@ def project_card():
 <rect x="{fx + 8}" y="{fy + 8}" width="{fw - 16}" height="38" fill="{PAPER_LO}" opacity="0.6"/>
 <line x1="{fx + 8}" y1="64" x2="{fx + fw - 8}" y2="64" stroke="{INK}" stroke-width="0.8" opacity="0.55"/>
 <text x="{m}" y="47" class="m top-id">N0T-HARSHIL</text>
-<text x="{W // 2}" y="47" class="m top-mid" text-anchor="middle">SELECTED PROJECTS · 02 / 02</text>
+<text x="{W // 2}" y="47" class="m top-mid" text-anchor="middle">{"PROFILE LINKS · 01 / 03" if kind == "intro" else ("FEATURED PROJECT · 02 / 03" if kind == "bhole" else "FEATURED PROJECT · 03 / 03")}</text>
 <text x="{right}" y="47" class="m top-id" text-anchor="end">@N0T-HARSHIL</text>
-<rect x="{m}" y="82" width="8" height="8" fill="{STAMP}"/>
+'''
+    if kind == "intro":
+        content = f'''<rect x="{m}" y="82" width="8" height="8" fill="{STAMP}"/>
 <text x="{m + 20}" y="91" class="m eyebrow">AI / ML ENGINEER · HEILBRONN, GERMANY</text>
-<text x="{m}" y="133" class="headline">I build AI systems from scratch, so you don’t have to.</text>
-<text x="{m}" y="158" class="m tagline">Inventing better AI experiences — solving the problems that hold them back.</text>
-<line x1="{m}" y1="178" x2="{right}" y2="178" stroke="{INK}" stroke-width="1.6"/>
-<rect x="{m}" y="199" width="5" height="5" fill="{STAMP}"/>
-<text x="{m + 16}" y="209" class="project-title">BHOLE</text>
-<text x="{m + 170}" y="207" class="m project-copy">5M TEXT-TO-SPEECH · 10M SPEECH-TO-TEXT</text>
-<text x="{m + 170}" y="226" class="m project-detail">TRAINED FROM SCRATCH ON ONE LAPTOP · CPU TTS UP TO 49× REAL TIME</text>
-<a href="https://github.com/N0t-Harshil/Bhole"><rect x="{right - 190}" y="239" width="190" height="26" rx="2" fill="{STAMP}"/><text x="{right - 95}" y="256" text-anchor="middle" class="m link-label">VIEW BHOLE ON GITHUB</text></a>
-<line x1="{m}" y1="277" x2="{right}" y2="277" stroke="{GRAPHITE}" stroke-width="0.55" opacity="0.55"/>
-<rect x="{m}" y="298" width="5" height="5" fill="{STAMP}"/>
-<text x="{m + 16}" y="308" class="project-title">ARDAN-CLI</text>
-<text x="{m + 170}" y="306" class="m project-copy">TERMINAL CODING AGENT · 35 TOOLS · 8 LLM PROVIDERS</text>
-<text x="{m + 170}" y="325" class="m project-detail">MCP + LSP BUILT FROM SCRATCH · 8.1 ms AGENT-STEP OVERHEAD</text>
-<a href="https://github.com/N0t-Harshil/Ardan-CLI"><rect x="{right - 190}" y="338" width="190" height="26" rx="2" fill="{INK_SOFT}"/><text x="{right - 95}" y="355" text-anchor="middle" class="m link-label">VIEW ARDAN-CLI ON GITHUB</text></a>
-<a href="https://harshil-0011.github.io/My-Portfolio/"><rect x="{m}" y="382" width="320" height="29" rx="2" fill="{STAMP}"/><text x="{m + 160}" y="401" text-anchor="middle" class="m link-label">STEP INSIDE THE WORKSHOP · PORTFOLIO</text></a>
-<a href="https://www.linkedin.com/in/harshil-gorasiya-054a58319"><rect x="440" y="382" width="320" height="29" rx="2" fill="{INK_SOFT}"/><text x="600" y="401" text-anchor="middle" class="m link-label">FOLLOW THE SIGNAL · LINKEDIN</text></a>
-<a href="https://github.com/N0t-Harshil"><rect x="780" y="382" width="{right - 780}" height="29" rx="2" fill="{GRAPHITE}"/><text x="{(780 + right) / 2}" y="401" text-anchor="middle" class="m link-label">TRACE THE BLUEPRINTS · GITHUB</text></a>
-<line x1="{fx + 8}" y1="428" x2="{fx + fw - 8}" y2="428" stroke="{INK}" stroke-width="1.1" opacity="0.75"/>
-<text x="{m}" y="455" class="m footer">N0T-HARSHIL · BUILT IN HEILBRONN</text>
-<text x="{right}" y="455" class="m footer" text-anchor="end">OPEN SOURCE · 2026</text>'''
+<text x="{m}" y="137" class="headline">I build AI systems from scratch, so you don’t have to.</text>
+<text x="{m}" y="166" class="m tagline">Inventing better AI experiences — solving the problems that hold them back.</text>
+<line x1="{m}" y1="190" x2="{right}" y2="190" stroke="{INK}" stroke-width="1.1" opacity="0.75"/>
+<text x="{m}" y="211" class="m footer">PORTFOLIO · LINKEDIN · GITHUB</text>
+<text x="{right}" y="211" class="m footer" text-anchor="end">HEILBRONN, GERMANY</text>'''
+        label = "Profile links and introduction"
+    else:
+        title, headline, detail, href = (
+            ("BHOLE", "5M TEXT-TO-SPEECH · 10M SPEECH-TO-TEXT", "TRAINED FROM SCRATCH ON ONE LAPTOP · CPU TTS UP TO 49× REAL TIME", "https://github.com/N0t-Harshil/Bhole")
+            if kind == "bhole" else
+            ("ARDAN-CLI", "TERMINAL CODING AGENT · 35 TOOLS · 8 LLM PROVIDERS", "MCP + LSP BUILT FROM SCRATCH · 8.1 ms AGENT-STEP OVERHEAD", "https://github.com/N0t-Harshil/Ardan-CLI")
+        )
+        content = f'''<rect x="{m}" y="91" width="7" height="7" fill="{STAMP}"/>
+<text x="{m + 24}" y="128" class="project-title">{title}</text>
+<text x="{m + 250}" y="112" class="m project-copy">{headline}</text>
+<text x="{m + 250}" y="140" class="m project-detail">{detail}</text>
+<text x="{m + 250}" y="176" class="m project-detail">OPEN SOURCE · BUILT IN HEILBRONN</text>
+<path d="M {right - 182} 184 l 12 0 m -5 -5 l 5 5 l -5 5" fill="none" stroke="{STAMP}" stroke-width="1.6"/>
+<text x="{right}" y="189" class="m project-link" text-anchor="end">OPEN REPOSITORY</text>
+<line x1="{m}" y1="207" x2="{right}" y2="207" stroke="{INK}" stroke-width="1.1" opacity="0.75"/>
+<text x="{m}" y="228" class="m footer">CLICK CARD TO VIEW PROJECT</text>
+<text x="{right}" y="228" class="m footer" text-anchor="end">GITHUB.COM/N0T-HARSHIL/{title}</text>'''
+        label = f"{title} — open GitHub repository"
+        content = f'<a href="{href}">{content}</a>'
+    body = base + content
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-            f'aria-label="Selected projects: BHOLE and Ardan-CLI">\n<style>{css}</style>\n{body}\n</svg>\n')
+            f'aria-label="{label}">\n<style>{css}</style>\n{body}\n</svg>\n')
 
 
 def main():
     (ASSETS / "card.svg").write_text(card(stats("--offline" in sys.argv)), encoding="utf-8")
-    (ASSETS / "projects.svg").write_text(project_card(), encoding="utf-8")
-    print("built assets/card.svg and assets/projects.svg")
+    (ASSETS / "intro.svg").write_text(companion_card("intro"), encoding="utf-8")
+    (ASSETS / "bhole.svg").write_text(companion_card("bhole"), encoding="utf-8")
+    (ASSETS / "ardan.svg").write_text(companion_card("ardan"), encoding="utf-8")
+    print("built profile and companion cards")
 
 
 if __name__ == "__main__":
