@@ -82,12 +82,12 @@
       thesisItem3: "Literature base of 66 research papers.",
 
       // More projects
-      mp1Date: "AI Video Upscaling",
-      mp1Title: "Windows desktop application",
-      mp1Meta: "Python, PyTorch · Video super-resolution with model selection; compared Real-ESRGAN variants using PSNR and SSIM.",
-      mp2Date: "MNIST-MLOps",
-      mp2Title: "MLOps workflow demo",
-      mp2Meta: "Python, PyTorch, Flask, SQLite · Incremental training, model version management, and a web dashboard.",
+      mp1Date: "BHOLE · released 23 Dec 2026",
+      mp1Title: "BHOLE: tiny speech models built from scratch",
+      mp1Meta: "Python, PyTorch, ONNX · 5M-parameter text-to-speech and 10M-parameter speech-to-text, trained on one laptop; TTS runs up to 49× real time on CPU.",
+      mp2Date: "Ardan-CLI",
+      mp2Title: "Terminal coding agent with multi-provider failover",
+      mp2Meta: "TypeScript, Node.js, MCP, LSP · 35 tools, 8 LLM providers with automatic failover, and 8.1 ms agent-step overhead.",
 
       // Experience
       exp1Date: "05/2024 – 02/2025",
@@ -204,12 +204,12 @@
       thesisItem2: "Kontrollierter Vergleich mit gleich aufgebauter Baseline auf medizinischer Frage-Antwort-Aufgabe: bestes Modell in allen Metriken vorn, mit knappem Abstand.",
       thesisItem3: "Literaturbasis mit 66 Fachartikeln.",
 
-      mp1Date: "KI-Videohochskalierung",
-      mp1Title: "Windows-Desktop-Anwendung",
-      mp1Meta: "Python, PyTorch · Video-Super-Resolution mit Modellauswahl; Real-ESRGAN-Varianten mit PSNR und SSIM verglichen.",
-      mp2Date: "MNIST-MLOps",
-      mp2Title: "MLOps-Workflow-Demo",
-      mp2Meta: "Python, PyTorch, Flask, SQLite · Inkrementelles Training, Verwaltung von Modellversionen und Web-Dashboard.",
+      mp1Date: "BHOLE · veröffentlicht am 23. Dez. 2026",
+      mp1Title: "BHOLE: kleine Sprachmodelle von Grund auf entwickelt",
+      mp1Meta: "Python, PyTorch, ONNX · Text-zu-Sprache mit 5 Mio. und Sprache-zu-Text mit 10 Mio. Parametern, auf einem Laptop trainiert; TTS läuft auf der CPU bis zu 49× Echtzeit.",
+      mp2Date: "Ardan-CLI",
+      mp2Title: "Terminal-Coding-Agent mit mehreren LLM-Anbietern",
+      mp2Meta: "TypeScript, Node.js, MCP, LSP · 35 Werkzeuge, 8 LLM-Anbieter mit automatischem Failover und 8,1 ms Overhead pro Agent-Schritt.",
 
       exp1Date: "05/2024 – 02/2025",
       exp1Title: "AI & Web Solutions Developer",

@@ -1,12 +1,18 @@
 <div align="center">
 
-<img src="assets/card.svg" alt="Harshil Gorasiya — AI / ML Engineer, Heilbronn, Germany" width="100%">
+<img src="assets/card.svg?v=4" alt="Harshil Gorasiya — AI / ML Engineer, Heilbronn, Germany" width="100%">
 
 <br><br>
 
-<mark>$\Huge\texttt{AI\ /\ ML\ ENGINEER}\quad{\color{red}{\texttt{·}}}\quad\texttt{Heilbronn,\ Germany}$</mark><br>
-<mark>$\Large\textsf{I\ build\ AI\ systems\ from\ scratch,\ so\ you\ don't\ have\ to.}$</mark><br>
-<mark>$\large\texttt{Inventing\ better\ AI\ experiences}\quad{\color{red}{\texttt{—}}}\quad\texttt{solving\ the\ problems\ that\ hold\ them\ back.}$</mark>
+<img src="assets/intro.svg?v=1" alt="AI / ML Engineer in Heilbronn, Germany. I build AI systems from scratch. Inventing better AI experiences and solving the problems that hold them back." width="100%">
+
+<br><br>
+
+<a href="https://github.com/N0t-Harshil/Bhole"><img src="assets/bhole.svg?v=1" alt="BHOLE — 5M text-to-speech and 10M speech-to-text, trained from scratch on one laptop. Open the BHOLE GitHub repository." width="100%"></a>
+
+<br><br>
+
+<a href="https://github.com/N0t-Harshil/Ardan-CLI"><img src="assets/ardan.svg?v=1" alt="Ardan-CLI — terminal coding agent with 35 tools and 8 LLM providers. Open the Ardan-CLI GitHub repository." width="100%"></a>
 
 <br><br>
 

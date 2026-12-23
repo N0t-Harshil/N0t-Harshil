@@ -38,7 +38,7 @@ STAMP = "#b3291e"
 
 # All glyphs the SVG can render (kept broad so nothing ever falls back to a system font)
 ASCII = "".join(chr(c) for c in range(32, 127))
-MONO_CHARS = ASCII + "üÜ·–—°é"
+MONO_CHARS = ASCII + "üÜ·–—°é×"
 
 def get(url, accept="application/json"):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 profile-card", "Accept": accept})
@@ -49,7 +49,7 @@ def get(url, accept="application/json"):
 
 def stats(offline):
     if offline:
-        return {"repos": 14, "stars": 5, "contrib": 201, "followers": 0}
+        return {"repos": 14, "stars": 5, "contrib": 218, "followers": 0}
     u = json.loads(get(f"https://api.github.com/users/{USER}"))
     repos = json.loads(get(f"https://api.github.com/users/{USER}/repos?per_page=100"))
     page = get(f"https://github.com/users/{USER}/contributions", "text/html")
@@ -279,9 +279,76 @@ def card(s):
             f'aria-label="{NAME[0]} {NAME[1]}: {STACK}, {PLACE}">\n<style>{css}</style>\n{body}\n</svg>\n')
 
 
+def companion_card(kind):
+    """Build an intro card or one directly linked project card for the README."""
+    W, H = 1200, 270 if kind == "intro" else 250
+    fx, fy, fw, fh = 18, 18, W - 36, H - 36
+    m, right = 48, W - 48
+    css = (face(SERIF, "S", " ".join(NAME) + " BHOLE ARDAN CLI") + face(MONO, "M", MONO_CHARS)
+           + f".m{{font-family:M,Consolas,monospace}}"
+           + f".top-id{{font-size:11px;letter-spacing:0.18em;fill:{INK}}}"
+           + f".top-mid{{font-size:9px;letter-spacing:0.2em;fill:{GRAPHITE}}}"
+           + f".eyebrow{{font-size:10px;letter-spacing:0.2em;fill:{STAMP}}}"
+           + f".headline{{font-family:S,Georgia,serif;font-size:32px;fill:{INK}}}"
+           + f".tagline{{font-size:12px;letter-spacing:0.03em;fill:{INK_SOFT}}}"
+           + f".project-title{{font-family:S,Georgia,serif;font-size:31px;fill:{INK}}}"
+           + f".project-copy{{font-size:12px;letter-spacing:0.09em;fill:{INK_SOFT}}}"
+           + f".project-detail{{font-size:10px;letter-spacing:0.08em;fill:{GRAPHITE}}}"
+           + f".project-link{{font-size:9px;letter-spacing:0.12em;fill:{STAMP}}}"
+           + f".action-label{{font-size:9px;letter-spacing:0.08em;fill:{PAPER_HI}}}"
+           + f".footer{{font-size:9px;letter-spacing:0.16em;fill:{GRAPHITE}}}")
+    base = f'''<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{PAPER_HI}"/><stop offset="1" stop-color="{PAPER}"/></linearGradient>
+  <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="0.7" fill="{INK}" opacity="0.05"/></pattern>
+</defs>
+<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grain)" pointer-events="none"/>
+<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" fill="none" stroke="{INK}" stroke-width="1.5"/>
+<rect x="{fx + 8}" y="{fy + 8}" width="{fw - 16}" height="{fh - 16}" fill="none" stroke="{GRAPHITE}" stroke-width="0.5" opacity="0.45"/>
+<g stroke="{INK}" stroke-width="1.2" fill="none">{crop_marks(fx, fy, fw, fh)}</g>
+<rect x="{fx + 8}" y="{fy + 8}" width="{fw - 16}" height="38" fill="{PAPER_LO}" opacity="0.6"/>
+<line x1="{fx + 8}" y1="64" x2="{fx + fw - 8}" y2="64" stroke="{INK}" stroke-width="0.8" opacity="0.55"/>
+<text x="{m}" y="47" class="m top-id">N0T-HARSHIL</text>
+<text x="{W // 2}" y="47" class="m top-mid" text-anchor="middle">{"PROFILE LINKS · 01 / 03" if kind == "intro" else ("FEATURED PROJECT · 02 / 03" if kind == "bhole" else "FEATURED PROJECT · 03 / 03")}</text>
+<text x="{right}" y="47" class="m top-id" text-anchor="end">@N0T-HARSHIL</text>
+'''
+    if kind == "intro":
+        content = f'''<rect x="{m}" y="82" width="8" height="8" fill="{STAMP}"/>
+<text x="{m + 20}" y="91" class="m eyebrow">AI / ML ENGINEER · HEILBRONN, GERMANY</text>
+<text x="{m}" y="137" class="headline">I build AI systems from scratch, so you don’t have to.</text>
+<text x="{m}" y="166" class="m tagline">Inventing better AI experiences — solving the problems that hold them back.</text>
+<line x1="{m}" y1="210" x2="{right}" y2="210" stroke="{INK}" stroke-width="1.1" opacity="0.75"/>
+<text x="{m}" y="240" class="m footer">PORTFOLIO · LINKEDIN · GITHUB</text>
+<text x="{right}" y="240" class="m footer" text-anchor="end">HEILBRONN, GERMANY</text>'''
+        label = "Profile links and introduction"
+    else:
+        title, headline, detail, href = (
+            ("BHOLE", "5M TEXT-TO-SPEECH · 10M SPEECH-TO-TEXT", "TRAINED FROM SCRATCH ON ONE LAPTOP · CPU TTS UP TO 49× REAL TIME", "https://github.com/N0t-Harshil/Bhole")
+            if kind == "bhole" else
+            ("ARDAN-CLI", "TERMINAL CODING AGENT · 35 TOOLS · 8 LLM PROVIDERS", "MCP + LSP BUILT FROM SCRATCH · 8.1 ms AGENT-STEP OVERHEAD", "https://github.com/N0t-Harshil/Ardan-CLI")
+        )
+        content = f'''<rect x="{m}" y="91" width="7" height="7" fill="{STAMP}"/>
+<text x="{m + 24}" y="128" class="project-title">{title}</text>
+<text x="{m + 250}" y="106" class="m project-copy">{headline}</text>
+<text x="{m + 250}" y="132" class="m project-detail">{detail}</text>
+<text x="{m + 250}" y="159" class="m project-detail">OPEN SOURCE · BUILT IN HEILBRONN</text>
+<rect x="{right - 214}" y="174" width="214" height="34" rx="2" fill="{STAMP}"/>
+<text x="{right - 107}" y="196" class="m action-label" text-anchor="middle">OPEN REPOSITORY  →</text>
+<line x1="{m}" y1="207" x2="{right}" y2="207" stroke="{INK}" stroke-width="1.1" opacity="0.75"/>
+<text x="{m}" y="228" class="m footer">SELECT TO VIEW PROJECT</text>
+<text x="{right}" y="228" class="m footer" text-anchor="end">GITHUB.COM/N0T-HARSHIL/{title}</text>'''
+        label = f"{title} — open GitHub repository"
+        content = f'<a href="{href}">{content}</a>'
+    body = base + content
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
+            f'aria-label="{label}">\n<style>{css}</style>\n{body}\n</svg>\n')
+
+
 def main():
     (ASSETS / "card.svg").write_text(card(stats("--offline" in sys.argv)), encoding="utf-8")
-    print("built assets/card.svg")
+    (ASSETS / "intro.svg").write_text(companion_card("intro"), encoding="utf-8")
+    (ASSETS / "bhole.svg").write_text(companion_card("bhole"), encoding="utf-8")
+    (ASSETS / "ardan.svg").write_text(companion_card("ardan"), encoding="utf-8")
+    print("built profile and companion cards")
 
 
 if __name__ == "__main__":
