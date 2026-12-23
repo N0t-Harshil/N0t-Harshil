@@ -38,7 +38,7 @@ STAMP = "#b3291e"
 
 # All glyphs the SVG can render (kept broad so nothing ever falls back to a system font)
 ASCII = "".join(chr(c) for c in range(32, 127))
-MONO_CHARS = ASCII + "üÜ·–—°é"
+MONO_CHARS = ASCII + "üÜ·–—°é×"
 
 def get(url, accept="application/json"):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 profile-card", "Accept": accept})
@@ -170,7 +170,7 @@ def crop_marks(x, y, w, h, s=10):
 
 
 def card(s):
-    W, H = 1200, 680
+    W, H = 1200, 820
     fx, fy, fw, fh = 18, 18, W - 36, H - 36
     m = 48  # content margin
     right = W - m
@@ -241,9 +241,24 @@ def card(s):
 <circle cx="{cx}" cy="{cy}" r="{r - 5}" fill="none" stroke="{GRAPHITE}" stroke-width="0.5" opacity="0.6"/>
 {stamp}
 
+<!-- featured projects -->
+<line x1="{fx + 8}" y1="486" x2="{fx + fw - 8}" y2="486" stroke="{INK}" stroke-width="2"/>
+<text x="{m}" y="514" class="m section-label">SELECTED PROJECTS</text>
+<rect x="{m}" y="532" width="5" height="5" fill="{STAMP}"/>
+<text x="{m + 16}" y="540" class="project-title">BHOLE</text>
+<text x="{m + 170}" y="539" class="m project-copy">5M TEXT-TO-SPEECH · 10M SPEECH-TO-TEXT</text>
+<text x="{m + 170}" y="559" class="m project-detail">TRAINED FROM SCRATCH ON ONE LAPTOP · CPU TTS UP TO 49× REAL TIME</text>
+<text x="{right}" y="540" class="m project-link" text-anchor="end">GITHUB.COM/N0T-HARSHIL/BHOLE</text>
+<line x1="{m}" y1="574" x2="{right}" y2="574" stroke="{GRAPHITE}" stroke-width="0.55" opacity="0.5"/>
+<rect x="{m}" y="592" width="5" height="5" fill="{STAMP}"/>
+<text x="{m + 16}" y="600" class="project-title">ARDAN-CLI</text>
+<text x="{m + 170}" y="599" class="m project-copy">TERMINAL CODING AGENT · 35 TOOLS · 8 LLM PROVIDERS</text>
+<text x="{m + 170}" y="619" class="m project-detail">MCP + LSP BUILT FROM SCRATCH · 8.1 ms AGENT-STEP OVERHEAD</text>
+<text x="{right}" y="600" class="m project-link" text-anchor="end">GITHUB.COM/N0T-HARSHIL/ARDAN-CLI</text>
+
 <!-- stats band -->
-<line x1="{fx + 8}" y1="500" x2="{fx + fw - 8}" y2="500" stroke="{INK}" stroke-width="2"/>
-<line x1="{fx + 8}" y1="505" x2="{fx + fw - 8}" y2="505" stroke="{INK}" stroke-width="0.5" opacity="0.5"/>'''
+<line x1="{fx + 8}" y1="646" x2="{fx + fw - 8}" y2="646" stroke="{INK}" stroke-width="2"/>
+<line x1="{fx + 8}" y1="651" x2="{fx + fw - 8}" y2="651" stroke="{INK}" stroke-width="0.5" opacity="0.5"/>'''
 
     cols = [("REPOSITORIES", s["repos"]), ("STARS", s["stars"]),
             ("CONTRIBUTIONS", s["contrib"]), ("FOLLOWERS", s["followers"])]
@@ -253,14 +268,14 @@ def card(s):
         x = band_x + i * col_w
         mid = x + col_w / 2
         if i:
-            body += f'<line x1="{x:.1f}" y1="518" x2="{x:.1f}" y2="604" stroke="{GRAPHITE}" stroke-width="0.6" opacity="0.55"/>'
-        body += (f'<text x="{mid:.1f}" y="536" class="m kpi-label" text-anchor="middle">{k}</text>'
-                 f'<text x="{mid:.1f}" y="584" class="m kpi-value" text-anchor="middle">{v}</text>')
+            body += f'<line x1="{x:.1f}" y1="664" x2="{x:.1f}" y2="750" stroke="{GRAPHITE}" stroke-width="0.6" opacity="0.55"/>'
+        body += (f'<text x="{mid:.1f}" y="682" class="m kpi-label" text-anchor="middle">{k}</text>'
+                 f'<text x="{mid:.1f}" y="730" class="m kpi-value" text-anchor="middle">{v}</text>')
 
     body += f'''
-<line x1="{fx + 8}" y1="616" x2="{fx + fw - 8}" y2="616" stroke="{INK}" stroke-width="1.2" opacity="0.75"/>
-<text x="{m}" y="644" class="m footer">GITHUB.COM/{USER.upper()}</text>
-<text x="{right}" y="644" class="m footer" text-anchor="end">UPDATED DAILY · SHEET 01/01</text>'''
+<line x1="{fx + 8}" y1="762" x2="{fx + fw - 8}" y2="762" stroke="{INK}" stroke-width="1.2" opacity="0.75"/>
+<text x="{m}" y="790" class="m footer">GITHUB.COM/{USER.upper()}</text>
+<text x="{right}" y="790" class="m footer" text-anchor="end">UPDATED DAILY · SHEET 01/01</text>'''
 
     css = (face(SERIF, "S", " ".join(NAME)) + face(MONO, "M", MONO_CHARS)
            + f".m{{font-family:M,Consolas,monospace}}"
@@ -274,6 +289,11 @@ def card(s):
            f".stamp-date{{font-size:8px;letter-spacing:0.14em;fill:{STAMP}}}"
            f".kpi-label{{font-size:9px;letter-spacing:0.18em;fill:{GRAPHITE}}}"
            f".kpi-value{{font-size:34px;fill:{INK};font-variant-numeric:tabular-nums}}"
+           f".section-label{{font-size:9px;letter-spacing:0.2em;fill:{STAMP}}}"
+           f".project-title{{font-family:S,Georgia,serif;font-size:21px;fill:{INK}}}"
+           f".project-copy{{font-size:10px;letter-spacing:0.09em;fill:{INK_SOFT}}}"
+           f".project-detail{{font-size:8px;letter-spacing:0.08em;fill:{GRAPHITE}}}"
+           f".project-link{{font-size:8px;letter-spacing:0.07em;fill:{STAMP}}}"
            f".footer{{font-size:9px;letter-spacing:0.16em;fill:{GRAPHITE}}}")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
             f'aria-label="{NAME[0]} {NAME[1]}: {STACK}, {PLACE}">\n<style>{css}</style>\n{body}\n</svg>\n')
