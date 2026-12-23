@@ -281,7 +281,7 @@ def card(s):
 
 def companion_card(kind):
     """Build an intro card or one directly linked project card for the README."""
-    W, H = 1200, 230 if kind == "intro" else 250
+    W, H = 1200, 270 if kind == "intro" else 250
     fx, fy, fw, fh = 18, 18, W - 36, H - 36
     m, right = 48, W - 48
     css = (face(SERIF, "S", " ".join(NAME) + " BHOLE ARDAN CLI") + face(MONO, "M", MONO_CHARS)
@@ -295,6 +295,7 @@ def companion_card(kind):
            + f".project-copy{{font-size:12px;letter-spacing:0.09em;fill:{INK_SOFT}}}"
            + f".project-detail{{font-size:10px;letter-spacing:0.08em;fill:{GRAPHITE}}}"
            + f".project-link{{font-size:9px;letter-spacing:0.12em;fill:{STAMP}}}"
+           + f".action-label{{font-size:9px;letter-spacing:0.08em;fill:{PAPER_HI}}}"
            + f".footer{{font-size:9px;letter-spacing:0.16em;fill:{GRAPHITE}}}")
     base = f'''<defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{PAPER_HI}"/><stop offset="1" stop-color="{PAPER}"/></linearGradient>
@@ -315,9 +316,9 @@ def companion_card(kind):
 <text x="{m + 20}" y="91" class="m eyebrow">AI / ML ENGINEER · HEILBRONN, GERMANY</text>
 <text x="{m}" y="137" class="headline">I build AI systems from scratch, so you don’t have to.</text>
 <text x="{m}" y="166" class="m tagline">Inventing better AI experiences — solving the problems that hold them back.</text>
-<line x1="{m}" y1="190" x2="{right}" y2="190" stroke="{INK}" stroke-width="1.1" opacity="0.75"/>
-<text x="{m}" y="211" class="m footer">PORTFOLIO · LINKEDIN · GITHUB</text>
-<text x="{right}" y="211" class="m footer" text-anchor="end">HEILBRONN, GERMANY</text>'''
+<line x1="{m}" y1="210" x2="{right}" y2="210" stroke="{INK}" stroke-width="1.1" opacity="0.75"/>
+<text x="{m}" y="240" class="m footer">PORTFOLIO · LINKEDIN · GITHUB</text>
+<text x="{right}" y="240" class="m footer" text-anchor="end">HEILBRONN, GERMANY</text>'''
         label = "Profile links and introduction"
     else:
         title, headline, detail, href = (
@@ -327,13 +328,13 @@ def companion_card(kind):
         )
         content = f'''<rect x="{m}" y="91" width="7" height="7" fill="{STAMP}"/>
 <text x="{m + 24}" y="128" class="project-title">{title}</text>
-<text x="{m + 250}" y="112" class="m project-copy">{headline}</text>
-<text x="{m + 250}" y="140" class="m project-detail">{detail}</text>
-<text x="{m + 250}" y="176" class="m project-detail">OPEN SOURCE · BUILT IN HEILBRONN</text>
-<path d="M {right - 182} 184 l 12 0 m -5 -5 l 5 5 l -5 5" fill="none" stroke="{STAMP}" stroke-width="1.6"/>
-<text x="{right}" y="189" class="m project-link" text-anchor="end">OPEN REPOSITORY</text>
+<text x="{m + 250}" y="106" class="m project-copy">{headline}</text>
+<text x="{m + 250}" y="132" class="m project-detail">{detail}</text>
+<text x="{m + 250}" y="159" class="m project-detail">OPEN SOURCE · BUILT IN HEILBRONN</text>
+<rect x="{right - 214}" y="174" width="214" height="34" rx="2" fill="{STAMP}"/>
+<text x="{right - 107}" y="196" class="m action-label" text-anchor="middle">OPEN REPOSITORY  →</text>
 <line x1="{m}" y1="207" x2="{right}" y2="207" stroke="{INK}" stroke-width="1.1" opacity="0.75"/>
-<text x="{m}" y="228" class="m footer">CLICK CARD TO VIEW PROJECT</text>
+<text x="{m}" y="228" class="m footer">SELECT TO VIEW PROJECT</text>
 <text x="{right}" y="228" class="m footer" text-anchor="end">GITHUB.COM/N0T-HARSHIL/{title}</text>'''
         label = f"{title} — open GitHub repository"
         content = f'<a href="{href}">{content}</a>'
